@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProJersey Hub - Customer Login</title>
+</head>
+<body>
+    <header>
+        <h1>ProJersey Hub</h1>
+        <p>Premium Cricket and Football Kits</p>
+        
+        <!-- Main Site Navigation -->
+        <nav aria-label="Main Navigation">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="login.html">Customer Login</a></li>
+                <li><a href="about.html">About the Seller</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <hr>
+
+    <main>
+        <section>
+            <h2>Customer Login</h2>
+            <p>Enter your username and password to access your customer area.</p>
+
+            <!-- Placeholder action: server-side login will be added later. -->
+            <form action="#" method="post">
+                <p>
+                    <label for="username">Username:</label>
+                    <input type="text" id="username" name="username" autocomplete="username" required>
+                </p>
+                <p>
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" name="password" autocomplete="current-password" required>
+                </p>
+                <button type="submit">Login</button>
+            </form>
+
+            <p>Do not have an account yet?</p>
+            <!-- Separate form navigates without submitting login data. -->
+            <form action="registration.html" method="get">
+                <button type="submit">Register</button>
+            </form>
+        </section>
+    </main>
+
+    <hr>
+
+    <footer>
+        <p>&copy; 2026 ProJersey Hub. All rights reserved.</p>
+    </footer>
+</body>
+</html>
