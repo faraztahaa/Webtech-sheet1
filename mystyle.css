@@ -1,0 +1,403 @@
+/* =========================================================
+   TASK 1: Baseline Styles & Rules (Friend A)
+   ========================================================= */
+
+
+/* =========================================================
+   TASK 2: Form Controls & Layout (Friend B)
+   ========================================================= */
+
+
+/* =========================================================
+   TASK 3: ProJersey Hub Corporate Identity (CI) & Freestyle
+   ========================================================= */
+/* Brand Colors */
+   :root {
+    --brandprimary: #0b1a30;
+    --brandsecondary: #1b8a5a;
+    --brandaccent: #f5a623;
+    --bg-surface: #ffffff;
+    --bgcanvas: #f8f9fa;
+    --textprimary: #1f2937;
+    --bordercolor: #e5e7eb;
+    --radius-sm: #4px;
+    --radius-md: #8px;
+}
+/*page canvas background color*/
+body {
+    background-color: var(--bgcanvas);
+    color: var(--textprimary);
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+}
+/* --- 2. Corporate Header & Main Navigation Bar --- */
+/* --- 2. Corporate Header & Main Navigation Bar --- */
+/* --- 2. Corporate Header & Main Navigation Bar --- */
+header {
+    background-image: 
+        linear-gradient(135deg, rgba(11, 26, 48, 0.72) 0%, rgba(5, 10, 18, 0.52) 100%),
+        url('assets/banner.jpg');
+    background-size: cover;
+    background-position: center 30%;     /* Adjusts focus to capture players & lights */
+    background-repeat: no-repeat;
+    
+    color: #ffffff;
+    min-height: 320px;                   /* Expands header height significantly */
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;      /* Title at top, navbar anchored nicely at bottom */
+    padding: 60px 48px 36px;             /* Generous top & side breathing room */
+    border-bottom: 4px solid #1b8a5a;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2.6rem;                   /* Slightly bigger to match the grander banner */
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #ffffff;
+    text-shadow: 0 3px 10px rgba(0, 0, 0, 0.7);
+}
+
+header p {
+    margin: 8px 0 0 0;
+    font-size: 1.05rem;
+    color: rgba(255, 255, 255, 0.9);
+    letter-spacing: 0.5px;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+/* Horizontal Flexbox Navigation with Frosted Glass Pills */
+header nav[aria-label="Main Navigation"] ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+header nav[aria-label="Main Navigation"] li a {
+    display: inline-block;
+    padding: 9px 18px;
+    border-radius: 4px;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.88rem;
+    background-color: rgba(255, 255, 255, 0.15); /* Frosted pill effect */
+    backdrop-filter: blur(4px);                    /* Blurs the stadium lights behind the button */
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.2s ease;
+}
+
+header nav[aria-label="Main Navigation"] li a:hover {
+    background-color: #f5a623;                     /* Jersey gold hover */
+    color: #0b1a30;                                /* Dark text on gold */
+    border-color: #f5a623;
+    transform: translateY(-2px);                   /* Tactile press feel */
+}
+/* --- 3. Main Content Container & Headings --- */
+main {
+    max-width: 1024px;       /* Keeps page from stretching uncomfortably wide */
+    margin: 0 auto;          /* Centers the entire block horizontally */
+    padding: 32px 20px;      /* Top/bottom and left/right breathing room */
+}
+
+h2 {
+    color: #0b1a30;          /* Deep athletic navy */
+    font-size: 1.5rem;
+    margin-top: 0;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 3px solid #1b8a5a; /* Pitch-green accent underline */
+    display: inline-block;   /* Keeps the underline only as wide as the text */
+}
+
+h3 {
+    color: #0b1a30;
+    margin: 12px 0 6px 0;
+}
+/* --- 4. Category Grid Navigation --- */
+
+/* Main Category List Container */
+main nav ul,
+nav[aria-label="Category Navigation"] > ul {
+    list-style: none !important;
+    margin: 20px 0 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+}
+
+/* Individual Category Card Shell */
+main nav ul > li,
+nav[aria-label="Category Navigation"] > ul > li {
+    list-style: none !important;
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 24px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+main nav ul > li:hover,
+nav[aria-label="Category Navigation"] > ul > li:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.12);
+    border-color: #1b8a5a;
+}
+
+/* Category Title Link (e.g. "Football Kits", "Cricket Kits") */
+main nav ul > li a:first-of-type,
+main nav ul > li > a,
+main nav h3 a {
+    display: inline-block;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #0b1a30 !important;      /* Overrides default browser blue */
+    text-decoration: none !important; /* Strips blue underline */
+    margin-bottom: 16px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s ease, border-bottom-color 0.2s ease;
+}
+
+main nav ul > li a:first-of-type:hover,
+main nav ul > li > a:hover,
+main nav h3 a:hover {
+    color: #1b8a5a !important;      /* Pitch green on hover */
+    border-bottom-color: #1b8a5a;
+}
+
+/* Subcategory List inside the Card */
+main nav ul > li ul,
+nav[aria-label="Category Navigation"] > ul > li ul {
+    list-style: none !important;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Subcategory Pill Links (e.g. "Home Kits", "Away Kits") */
+main nav ul > li ul a,
+nav[aria-label="Category Navigation"] > ul > li ul a {
+    display: block !important;
+    padding: 8px 12px;
+    background-color: #f8f9fa;
+    color: #1f2937 !important;
+    text-decoration: none !important;
+    border-radius: 4px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    border-bottom: none !important;
+    transition: all 0.2s ease;
+}
+
+main nav ul > li ul a:hover,
+nav[aria-label="Category Navigation"] > ul > li ul a:hover {
+    background-color: #1b8a5a !important;
+    color: #ffffff !important;
+    padding-left: 16px;
+}
+/* --- 5. E-Commerce Product Card Grids --- */
+/* The product list container */
+section > ul {
+    list-style: none;
+    margin: 24px 0 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 24px;
+}
+
+section > ul > li {
+    list-style: none;
+    margin: 0;
+}
+
+/* Individual Product Card Shell */
+section > ul > li > article {
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;    /* Stacks elements vertically */
+    height: 100%;              /* Ensures all cards in a row stay equal height */
+    box-sizing: border-box;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+/* Card hover animation */
+section > ul > li > article:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.12);
+    border-color: #1b8a5a;
+}
+
+/* Jersey Thumbnail Images */
+section > ul > li > article img {
+    display: block;
+    margin: 0 auto 14px;
+    max-width: 100%;
+    height: 180px;             /* Keeps all product thumbnails uniform */
+    object-fit: contain;       /* Preserves aspect ratio without stretching */
+    background-color: #f8f9fa;
+    border-radius: 4px;
+    padding: 8px;
+    box-sizing: border-box;
+}
+
+/* Product Card Typography */
+section > ul > li > article h3 {
+    font-size: 1.05rem;
+    margin: 0 0 8px 0;
+    color: #0b1a30;
+}
+
+section > ul > li > article p {
+    font-size: 0.88rem;
+    color: #4b5563;
+    margin: 0 0 12px 0;
+}
+
+/* "View Details" Action Button */
+section > ul > li > article a {
+    margin-top: auto;          /* Pushes button to bottom of card regardless of description length */
+    display: block;
+    text-align: center;
+    background-color: #0b1a30; /* Deep navy */
+    color: #ffffff !important;
+    text-decoration: none;
+    padding: 10px 14px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 0.88rem;
+    transition: background-color 0.2s ease;
+}
+
+section > ul > li > article a:hover {
+    background-color: #1b8a5a; /* Pitch green on hover */
+}
+/* --- 6. Single Product Detail Page (pakT20Jersey2026.html) --- */
+
+/* Breadcrumb Navigation */
+nav[aria-label="Breadcrumb navigation"] {
+    margin-bottom: 20px;
+}
+
+nav[aria-label="Breadcrumb navigation"] a {
+    color: #1b8a5a;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+nav[aria-label="Breadcrumb navigation"] a:hover {
+    text-decoration: underline;
+}
+
+/* Product Showcase Shell */
+main > article {
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 32px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08);
+}
+
+/* Featured High-Res Jersey Image */
+main > article > img {
+    display: block;
+    margin: 20px auto 28px;
+    max-width: 100%;
+    max-height: 380px;
+    object-fit: contain;
+    background-color: #f8f9fa;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    padding: 16px;
+    box-sizing: border-box;
+}
+
+/* Product Specifications / Bullet List */
+main > article ul {
+    background-color: #f8f9fa;
+    border-left: 4px solid #1b8a5a;
+    padding: 16px 24px;
+    margin: 20px 0;
+    border-radius: 0 6px 6px 0;
+    list-style-position: inside;
+}
+
+main > article ul li {
+    margin-bottom: 6px;
+    color: #374151;
+    font-size: 0.95rem;
+}
+
+/* Add to Shopping Cart Action Button */
+main > article form button[type="submit"] {
+    background-color: #1b8a5a;    /* Pitch green action */
+    color: #ffffff;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+main > article form button[type="submit"]:hover {
+    background-color: #146c46;
+    transform: translateY(-1px);
+}
+/* --- 7. Vendor Details & Legal Imprint (about.html) --- */
+address {
+    font-style: normal;              /* Removes default browser italics */
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-left: 4px solid #1b8a5a;  /* Pitch green brand indicator */
+    border-radius: 6px;
+    padding: 24px;
+    line-height: 1.8;
+    color: #374151;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08);
+}
+
+address a {
+    color: #1b8a5a;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+address a:hover {
+    text-decoration: underline;
+}
+
+/* --- 8. Global Brand Footer --- */
+footer {
+    background-color: #0b1a30;       /* Deep athletic navy */
+    color: rgba(255, 255, 255, 0.75);
+    padding: 20px;
+    margin-top: 48px;                /* Pushes footer away from page content */
+    text-align: center;
+}
+
+footer p {
+    margin: 0;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.75);
+    text-align: center !important;   /* Guarantees footer text stays centered */
+}
