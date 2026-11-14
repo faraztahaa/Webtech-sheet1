@@ -2,9 +2,69 @@
    TASK 1: Baseline Styles & Rules (Friend A)
    ========================================================= */
 
-/*since we dont use tables in our current html work , I am making a small new project
-to show case the answers to for task 1 better
- */
+body {
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    text-align: center; /*to center the entire content*/
+}
+
+/* Aligning paragraphs to the right */
+p {
+    text-align: right;
+}
+
+/* Changing the table header background to light gray */
+th {
+    background-color: lightgray;
+}
+
+/* making the entire content Center */
+main {
+    width: 80%;
+    margin: auto;
+}
+
+/* making the table center */
+table {
+    margin: auto;
+    border-collapse: collapse;
+}
+
+/* Adding borders to the table */
+th, td {
+    border: 1px solid black;
+    padding: 8px;
+}
+
+/* providing Different styles for links */
+
+/* initial link */
+.primary-link {
+    color: deeppink;
+    text-decoration: underline;
+    /*in pak t20 jerseys section*/
+}
+
+/* Secondary link */
+.secondary-link {
+    color: blue;
+    text-decoration: none;
+}
+
+/* Changing link appearance when mouse hovers over it */
+
+.primary-link:hover {
+    color: red;
+} /*color when it hovers over that link*/
+
+.secondary-link:hover {
+    color: orange;
+}
+
+/* Styling for the hint paragraph */
+.hint {
+    color: gray;
+}
 
 /* =========================================================
    TASK 2: Form Controls & Layout (Friend B)
@@ -15,6 +75,8 @@ to show case the answers to for task 1 better
    TASK 3: ProJersey Hub Corporate Identity (CI) & Freestyle
    ========================================================= */
 /* Brand Colors */
+
+
    :root {
     --brandprimary: #0b1a30;
     --brandsecondary: #1b8a5a;
@@ -38,13 +100,13 @@ body {
 /* --- 2. Corporate Header & Main Navigation Bar --- */
 /* --- 2. Corporate Header & Main Navigation Bar --- */
 header {
-    background-image: 
+    background-image:
         linear-gradient(135deg, rgba(11, 26, 48, 0.72) 0%, rgba(5, 10, 18, 0.52) 100%),
         url('assets/banner.jpg');
     background-size: cover;
     background-position: center 30%;     /* Adjusts focus to capture players & lights */
     background-repeat: no-repeat;
-    
+
     color: #ffffff;
     min-height: 320px;                   /* Expands header height significantly */
     box-sizing: border-box;
