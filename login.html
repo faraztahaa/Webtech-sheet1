@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,51 +8,56 @@
     <title>ProJersey Hub - Customer Login</title>
 </head>
 <body>
-    <header>
-        <h1>ProJersey Hub</h1>
-        <p>Premium Cricket and Football Kits</p>
-        
-        <!-- Main Site Navigation -->
-        <nav aria-label="Main Navigation">
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="login.html">Customer Login</a></li>
-                <li><a href="about.html">About the Seller</a></li>
-            </ul>
-        </nav>
-    </header>
+<header>
+    <h1>ProJersey Hub</h1>
+    <p>Premium Cricket and Football Kits</p>
 
-    <hr>
+    <!-- Main Site Navigation -->
+    <nav aria-label="Main Navigation">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="login.html">Customer Login</a></li>
+            <li><a href="about.html">About the Seller</a></li>
+        </ul>
+    </nav>
+</header>
 
-    <main>
-        <section class="login-section"> <!-- makes it easier for us to target in task 2 -->
-            <h2>Customer Login</h2>
-            <p>Enter your username and password to access your customer area.</p>
+<hr>
 
-            <!-- Placeholder action: server-side login will be added later. -->
-            <form action="#" method="post">
-                <p>
-                    <label for="username">Username:</label>
-                    <input type="text" id="username" name="username" autocomplete="username" required>
-                </p>
-                <p>
-                    <label for="password">Password:</label>
-                    <input type="password" id="password" name="password" autocomplete="current-password" required>
-                </p>
-                <button type="submit">Login</button>
-            </form>
+<main>
+    <section class="login-section"> <!-- makes it easier for us to target in task 2 -->
+        <h2>Customer Login</h2>
+        <p>Enter your username and password to access your customer area.</p>
 
-            <p class="logReg-prompt">
-                Do not have an account yet?
-                <a href="registration.html">Register</a>
+        <!-- Placeholder action: server-side login will be added later. -->
+
+        <!-- (ts1) Validate while typing and before submitting; use our own validation for empty fields too. -->
+        <form action="#" method="post" novalidate oninput="validateForm()" onsubmit="return validateForm()">
+            <p>
+                <label for="username">Username:</label>
+                <input type="text" id="username" name="username" autocomplete="username" required>
             </p>
-        </section>
-    </main>
+            <p>
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" autocomplete="current-password" required>
+            </p>
+            <button type="submit">Login</button>
+        </form>
 
-    <hr>
+        <p class="logReg-prompt">
+            Do not have an account yet?
+            <a href="registration.html">Register</a>
+        </p>
+    </section>
+</main>
 
-    <footer>
-        <p>&copy; 2026 ProJersey Hub. All rights reserved.</p>
-    </footer>
+<hr>
+
+<footer>
+    <p>&copy; 2026 ProJersey Hub. All rights reserved.</p>
+</footer>
+
+<!-- (ts1) Load the shared JavaScript validation file. -->
+<script src="validation.js"></script>
 </body>
 </html>
