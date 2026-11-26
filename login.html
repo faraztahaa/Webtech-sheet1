@@ -30,13 +30,12 @@
         <p>Enter your username and password to access your customer area.</p>
 
         <!-- Placeholder action: server-side login will be added later. -->
-
-        <!-- (ts1) Validate while typing and before submitting; use our own validation for empty fields too. -->
         <form action="#" method="post" novalidate oninput="validateForm()" onsubmit="return validateForm()">
             <p>
                 <label for="username">Username:</label>
                 <input type="text" id="username" name="username" autocomplete="username" required>
             </p>
+
             <p>
                 <label for="password">Password:</label>
                 <input type="password" id="password" name="password" autocomplete="current-password" required>
@@ -59,5 +58,6 @@
 
 <!-- (ts1) Load the shared JavaScript validation file. -->
 <script src="validation.js"></script>
+<script src="display.js"></script>
 </body>
 </html>
