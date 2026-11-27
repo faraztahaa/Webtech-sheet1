@@ -28,6 +28,16 @@
         <section>
             <h2>Football Away Kits</h2>
             <p>Browse our collection of authentic club away jerseys for the current season.</p>
+            <div class="catalog-filter-bar">
+    <label for="catalog-search-input">Search Jerseys:</label>
+    <input type="text" id="catalog-search-input" placeholder="e.g. Pakistan, 2026...">
+
+    <label for="catalog-max-price">Max Price (€):</label>
+    <input type="number" id="catalog-max-price" min="0" step="5" placeholder="e.g. 80">
+
+    <span id="catalog-result-count"></span>
+</div>
+
 
             <!-- Sequential list of products for Task 9 -->
             <ul>
@@ -105,6 +115,7 @@
     </footer>
     <script src="display.js"></script>
     <script src="collection.js"></script>
+    <script src="pricing.js" defer></script>
 </body>
 
 </html>

@@ -842,6 +842,32 @@ body.dark-mode header nav[aria-label="Main Navigation"] li a:hover {
     border-color: var(--dark-accent);
 }
 
+/* Base Light-Mode Theme & Layout Controls (matches dark-mode dimensions) */
+.display-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    padding: 16px 0;
+}
+
+.display-controls button {
+    background-color: #ffffff;
+    color: #0b1a30;
+    border: 1px solid #90ace3;
+    border-radius: 6px;
+    padding: 10px 18px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.display-controls button:hover {
+    background-color: #1b8a5a;
+    color: #ffffff;
+    border-color: #1b8a5a;
+}
 /* Theme and layout controls */
 body.dark-mode .display-controls {
     display: flex;
@@ -893,6 +919,25 @@ body.dark-mode hr {
     border: 0;
     border-top: 1px solid var(--dark-border);
 }
+/* Task 4 Dark Mode Support */
+body.dark-mode .catalog-filter-bar,
+body.dark-mode .pricing-box {
+    background-color: var(--dark-surface);
+    color: var(--dark-text);
+    border-color: var(--dark-border);
+    border-left-color: var(--dark-accent);
+}
+
+body.dark-mode #jersey-live-preview {
+    background-color: var(--dark-raised);
+    color: var(--dark-text);
+    border-color: var(--dark-border);
+}
+
+body.dark-mode #catalog-result-count {
+    color: var(--dark-accent);
+}
+
 
 
 

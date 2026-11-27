@@ -91,6 +91,36 @@
                 <button type="submit">Add to Shopping Cart</button>
             </form>
         </article>
+        <section class="pricing-box">
+    <h2>Kit Customizer &amp; 19% VAT Price Calculator</h2>
+
+    <p>
+        <label for="custom-player-name">Player Name (+€12.00 net with number):</label>
+        <input type="text" id="custom-player-name" maxlength="15" placeholder="e.g. BABAR">
+    </p>
+    <p>
+        <label for="custom-player-number">Squad Number (1–99):</label>
+        <input type="number" id="custom-player-number" min="1" max="99" placeholder="56">
+    </p>
+    <p>
+        <label>
+            <input type="checkbox" id="official-badge-checkbox">
+            Add Official Tournament Sleeve Badge (+€8.00 net)
+        </label>
+    </p>
+    <p id="jersey-live-preview">Kit Preview: YOUR NAME (#00)</p>
+
+    <hr>
+
+    <p>
+        <label for="price-wo-tax">Price Without Tax (€):</label>
+        <input type="number" id="price-wo-tax" step="0.01" min="0" value="65.00">
+        <button type="button" id="calc-tax-btn">Calculate Total Price</button>
+    </p>
+    <p>Net Price (excl. VAT): <strong id="display-net-price">€65.00</strong></p>
+    <p>German VAT (19%): <strong id="display-tax-amount">€12.35</strong></p>
+    <p>Total Price (incl. 19% VAT): <strong id="display-total-price">€77.35</strong></p>
+</section>
     </main>
 
     <hr>
@@ -99,5 +129,6 @@
         <p>&copy; 2026 ProJersey Hub. All rights reserved.</p>
     </footer>
     <script src="display.js"></script>
+    <script src="pricing.js" defer></script>
 </body>
 </html>
