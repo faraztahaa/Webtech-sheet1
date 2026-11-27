@@ -965,3 +965,62 @@ section > ul > br {
         overflow-wrap: anywhere;
     }
 }
+
+
+
+
+/* CSS for Task 3(3) */
+
+
+.collection-form {
+    display: grid;
+    gap: 5px;
+    margin-top: 16px;
+}
+
+.collection-form label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1 px;
+}
+
+.collection-form input {
+    box-sizing: border-box;
+    width: 5rem;
+    padding: 8px;
+    border: 1px solid var(--bordercolor);
+    border-radius: 4px;
+    font: inherit;
+}
+
+.collection-form button {
+    padding: 10px 14px;
+    border: 0;
+    border-radius: 6px;
+    background-color: #23734f;
+    color: white;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.collection-form button:hover {
+    background-color: #19573c;
+}
+
+.collection-section {
+    margin-top: 40px;
+}
+
+.collection-section p {
+    text-align: center;
+}
+
+.collection-section table {
+    width: 100%;
+}
+
+.collection-section td:first-child {
+    text-align: left;
+}
