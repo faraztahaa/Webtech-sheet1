@@ -1,3 +1,12 @@
+<?php
+// Read and parse products.json
+$jsonContent = file_get_contents("products.json");
+$data = json_decode($jsonContent, true);
+$allProducts = $data["product"] ?? [];
+
+// Filter for this page's subcategory
+$targetSubcategory = "t20";
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -39,53 +48,33 @@
 </div>
 
 
-            <!-- Sequential list of products for Task 9 -->
+            <!-- Sequential list of products generated dynamically from products.json -->
             <ul>
-                <!-- Product 1: The example product that links to Task 10 -->
-                <li>
-                    <article>
-                        <!-- Small picture as suggested in Task 9 -->
-                        <img src="assets/pakt20jersey.jpg" alt="Pakistan 2026 T20 Jersey Thumbnail" width="150"
-                            height="150">
-                        <h3>Pakistan 2026 T20 Jersey</h3>
-                        <p>Official player-edition T20 match kit featuring breathable mesh panels.</p>
-                        <p><strong>Price:</strong> €75.00</p>
+                <?php foreach ($allProducts as $item): ?>
+                    <?php if (strtolower($item["subcategory"]) !== $targetSubcategory) continue; ?>
+                    <li>
+                        <article>
+                            <img src="<?php echo htmlspecialchars($item["imagepath"]); ?>"
+                                alt="<?php echo htmlspecialchars($item["name"]); ?> Thumbnail" width="150"
+                                height="150">
+                            <h3><?php echo htmlspecialchars($item["name"]); ?></h3>
+                            <p><?php echo htmlspecialchars($item["description"]); ?></p>
+                            <p><strong>Price:</strong> €<?php echo number_format((float)$item["price"], 2); ?></p>
 
-                        <!-- MANDATORY: Link to the detailed product page -->
-                        <a href="pakT20Jersey2026.php">View Details</a>
-                        <form class="collection-form">
-                            <label>
-                                Quantity
-                                <input type="number" name="quantity" min="1" step="1" value="1" required>
-                            </label>
-                            <button type="submit">Add to collection list</button>
-                        </form>
-                    </article>
-                </li>
+                            <!-- MANDATORY: Link to the dynamic detailed product page -->
+                            <a href="product.php?pid=<?php echo urlencode($item["pid"]); ?>">View Details</a>
+                            <form class="collection-form">
+                                <label>
+                                    Quantity
+                                    <input type="number" name="quantity" min="1" step="1" value="1" required>
+                                </label>
+                                <button type="submit">Add to collection list</button>
+                            </form>
+                        </article>
+                    </li>
 
-                <br>
-
-                <!-- Product 2: Placeholder for a second item -->
-                <li>
-                    <article>
-                        <img src="assets/ausT20Jersey.jpg" alt="Australia T20 Jersey Thumbnail" width="150"
-                            height="150">
-
-                        <h3>Australia T20 Jersey</h3>
-                        <p>Classic yellow and green T20 edition replica kit.</p>
-                        <p><strong>Price:</strong> €70.00</p>
-
-                        <!-- Links to a placeholder page -->
-                        <a href="#">View Details</a>
-                        <form class="collection-form">
-                            <label>
-                                Quantity
-                                <input type="number" name="quantity" min="1" step="1" value="1" required>
-                            </label>
-                            <button type="submit">Add to collection list</button>
-                        </form>
-                    </article>
-                </li>
+                    <br>
+                <?php endforeach; ?>
             </ul>
         </section>
 

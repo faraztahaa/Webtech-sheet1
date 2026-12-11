@@ -1,3 +1,12 @@
+<?php
+// Read and parse products.json
+$jsonContent = file_get_contents("products.json");
+$data = json_decode($jsonContent, true);
+$allProducts =$data["product"] ?? [];
+
+// Filter for this page's subcategory
+$targetSubcategory = "home";
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -29,67 +38,44 @@
             <h2>Football Home Kits</h2>
             <p>Browse our collection of authentic club home jerseys for the current season.</p>
             <div class="catalog-filter-bar">
-    <label for="catalog-search-input">Search Jerseys:</label>
-    <input type="text" id="catalog-search-input" placeholder="e.g. Pakistan, 2026...">
+                <label for="catalog-search-input">Search Jerseys:</label>
+                <input type="text" id="catalog-search-input" placeholder="e.g. Pakistan, 2026...">
 
-    <label for="catalog-max-price">Max Price (€):</label>
-    <input type="number" id="catalog-max-price" min="0" step="5" placeholder="e.g. 80">
+                <label for="catalog-max-price">Max Price (€):</label>
+                <input type="number" id="catalog-max-price" min="0" step="5" placeholder="e.g. 80">
 
-    <span id="catalog-result-count"></span>
-</div>
+                <span id="catalog-result-count"></span>
+            </div>
 
-
-            <!-- Sequential list of products for Task 9 -->
+            <!-- Sequential list of products generated dynamically from products.json -->
             <ul>
-                <!-- Product 1 -->
-                <li>
-                    <article>
-                        <img src="assets/realMadridHome.jpg" alt="Real Madrid Home Jersey Thumbnail" width="150"
-                            height="150">
+                <?php foreach ($allProducts as$item): ?>
+                    <?php if (strtolower($item["subcategory"]) !== $targetSubcategory) continue; ?>
+                    <li>
+                        <article>
+                            <img src="<?php echo htmlspecialchars($item["imagepath"]); ?>"
+                                alt="<?php echo htmlspecialchars($item["name"]); ?> Thumbnail" width="150"
+                                height="150">
 
-                        <h3>Real Madrid 2026 Home Kit</h3>
-                        <p>Classic white home jersey featuring moisture-wicking fabric and premium embroidered crest.
-                        </p>
-                        <p><strong>Price:</strong> €90.00</p>
+                            <h3><?php echo htmlspecialchars($item["name"]); ?></h3>
+                            <p><?php echo htmlspecialchars($item["description"]); ?></p>
+                            <p><strong>Price:</strong> €<?php echo number_format((float)$item["price"], 2); ?></p>
 
-                        <!-- Links to a placeholder product page -->
-                        <a href="#">View Details</a>
+                            <!-- Dynamic link to the product detail page -->
+                            <a href="product.php?pid=<?php echo urlencode($item["pid"]); ?>">View Details</a>
 
-                        <form class="collection-form">
-                            <label>
-                                Quantity
-                                <input type="number" name="quantity" min="1" step="1" value="1" required>
-                            </label>
-                            <button type="submit">Add to collection list</button>
-                        </form>
+                            <form class="collection-form">
+                                <label>
+                                    Quantity
+                                    <input type="number" name="quantity" min="1" step="1" value="1" required>
+                                </label>
+                                <button type="submit">Add to collection list</button>
+                            </form>
+                        </article>
+                    </li>
 
-                    </article>
-                </li>
-
-                <br>
-
-                <!-- Product 2 -->
-                <li>
-                    <article>
-                        <img src="assets/bayernHome.jpg" alt="Bayern Munich Home Jersey Thumbnail" width="150"
-                            height="150">
-
-                        <h3>Bayern Munich 2026 Home Kit</h3>
-                        <p>Iconic red home shirt with modern aerodynamic fit for peak performance.</p>
-                        <p><strong>Price:</strong> €85.00</p>
-
-                        <!-- Links to a placeholder product page -->
-                        <a href="#">View Details</a>
-
-                        <form class="collection-form">
-                            <label>
-                                Quantity
-                                <input type="number" name="quantity" min="1" step="1" value="1" required>
-                            </label>
-                            <button type="submit">Add to collection list</button>
-                        </form>
-                    </article>
-                </li>
+                    <br>
+                <?php endforeach; ?>
             </ul>
         </section>
 
@@ -102,22 +88,3 @@
                     <tr>
                         <th scope="col">Jersey</th>
                         <th scope="col">Quantity</th>
-                    </tr>
-                </thead>
-                <tbody id="collection-rows"></tbody>
-            </table>
-        </section>
-
-    </main>
-
-    <hr>
-
-    <footer>
-        <p>&copy; 2026 ProJersey Hub. All rights reserved.</p>
-    </footer>
-    <script src="display.js"></script>
-    <script src="collection.js"></script>
-    <script src="pricing.js" defer></script>
-</body>
-
-</html>

@@ -1,0 +1,76 @@
+{
+  "product": [
+    {
+      "pid": 101,
+      "name": "Pakistan 2026 T20 Jersey",
+      "description": "Official player-edition T20 match kit featuring breathable mesh panels.",
+      "imagepath": "assets/pakt20jersey.jpg",
+      "price": 75.00,
+      "category": "cricket",
+      "subcategory": "t20"
+    },
+    {
+      "pid": 102,
+      "name": "Australia T20 Jersey",
+      "description": "Classic yellow and green T20 edition replica kit.",
+      "imagepath": "assets/ausT20Jersey.jpg",
+      "price": 70.00,
+      "category": "cricket",
+      "subcategory": "t20"
+    },
+    {
+      "pid": 201,
+      "name": "England ODI Jersey",
+      "description": "Official blue One-Day International cricket jersey with breathable fabric.",
+      "imagepath": "assets/englandOdiJersey.jpg",
+      "price": 75.00,
+      "category": "cricket",
+      "subcategory": "odi"
+    },
+    {
+      "pid": 202,
+      "name": "Bangladesh ODI Jersey",
+      "description": "Official dark green and red ODI international match jersey.",
+      "imagepath": "assets/banOdijersey.jpg",
+      "price": 65.00,
+      "category": "cricket",
+      "subcategory": "odi"
+    },
+    {
+      "pid": 301,
+      "name": "FC Bayern Munich Home Jersey",
+      "description": "Classic red home football kit engineered for match-day comfort.",
+      "imagepath": "assets/bayernHome.jpg",
+      "price": 85.00,
+      "category": "football",
+      "subcategory": "home"
+    },
+    {
+      "pid": 302,
+      "name": "Real Madrid Home Jersey",
+      "description": "Iconic white home football jersey with moisture-wicking technology.",
+      "imagepath": "assets/realMadridHome.jpg",
+      "price": 85.00,
+      "category": "football",
+      "subcategory": "home"
+    },
+    {
+      "pid": 401,
+      "name": "Arsenal Away Jersey",
+      "description": "Sleek navy blue away football kit with embroidered club crest.",
+      "imagepath": "assets/arsenalAway.jpg",
+      "price": 80.00,
+      "category": "football",
+      "subcategory": "away"
+    },
+    {
+      "pid": 402,
+      "name": "FC Barcelona Away Jersey",
+      "description": "Official purple away football jersey built for lightweight performance.",
+      "imagepath": "assets/barcelonaAway.jpg",
+      "price": 80.00,
+      "category": "football",
+      "subcategory": "away"
+    }
+  ]
+}
