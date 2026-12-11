@@ -2,10 +2,10 @@
 <html lang="en">
 
 <head>
+    <link rel="stylesheet" href="mystyle.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="mystyle.css">
-    <title>ProJersey Hub - Football Away Kits</title>
+    <title>ProJersey Hub - ODI Edition Jerseys</title>
 </head>
 
 <body>
@@ -15,9 +15,9 @@
 
         <nav aria-label="Main Navigation">
             <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="login.html">Customer Login</a></li>
-                <li><a href="about.html">About the Seller</a></li>
+                <li><a href="index.php">Home</a></li>
+                <li><a href="login.php">Customer Login</a></li>
+                <li><a href="about.php">About the Seller</a></li>
             </ul>
         </nav>
     </header>
@@ -26,8 +26,8 @@
 
     <main>
         <section>
-            <h2>Football Away Kits</h2>
-            <p>Browse our collection of authentic club away jerseys for the current season.</p>
+            <h2>ODI Edition Jerseys (Cricket)</h2>
+            <p>Browse our collection of authentic One Day International match kits.</p>
             <div class="catalog-filter-bar">
     <label for="catalog-search-input">Search Jerseys:</label>
     <input type="text" id="catalog-search-input" placeholder="e.g. Pakistan, 2026...">
@@ -38,22 +38,20 @@
     <span id="catalog-result-count"></span>
 </div>
 
-
             <!-- Sequential list of products for Task 9 -->
             <ul>
                 <!-- Product 1 -->
                 <li>
                     <article>
-                        <img src="assets/barcelonaAway.jpg" alt="Barcelona Away Jersey Thumbnail" width="150"
+                        <img src="assets/banOdiJersey.jpg" alt="Bangladesh ODI Jersey Thumbnail" width="150"
                             height="150">
 
-                        <h3>Barcelona 2026 Away Kit</h3>
-                        <p>Striking black away jersey featuring neon accents and lightweight breathable mesh.</p>
-                        <p><strong>Price:</strong> €90.00</p>
+                        <h3>Bangladesh National Team ODI Jersey</h3>
+                        <p>Classic green 50-over match kit with breathable fabric.</p>
+                        <p><strong>Price:</strong> €65.00</p>
 
                         <!-- Links to a placeholder product page -->
                         <a href="#">View Details</a>
-
                         <form class="collection-form">
                             <label>
                                 Quantity
@@ -61,7 +59,6 @@
                             </label>
                             <button type="submit">Add to collection list</button>
                         </form>
-
                     </article>
                 </li>
 
@@ -70,15 +67,15 @@
                 <!-- Product 2 -->
                 <li>
                     <article>
-                        <img src="assets/arsenalAway.jpg" alt="Arsenal Away Jersey Thumbnail" width="150" height="150">
+                        <img src="assets/englandOdiJersey.jpg" alt="England ODI Jersey Thumbnail" width="150"
+                            height="150">
 
-                        <h3>Arsenal 2026 Away Kit</h3>
-                        <p>Vibrant yellow away shirt with classic navy trim and embroidered club crest.</p>
-                        <p><strong>Price:</strong> €85.00</p>
+                        <h3>England National Team ODI Jersey</h3>
+                        <p>Official light blue replica kit worn during the ODI Tri-Series.</p>
+                        <p><strong>Price:</strong> €75.00</p>
 
                         <!-- Links to a placeholder product page -->
                         <a href="#">View Details</a>
-
                         <form class="collection-form">
                             <label>
                                 Quantity
@@ -86,7 +83,6 @@
                             </label>
                             <button type="submit">Add to collection list</button>
                         </form>
-
                     </article>
                 </li>
             </ul>

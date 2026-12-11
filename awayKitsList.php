@@ -2,10 +2,10 @@
 <html lang="en">
 
 <head>
-    <link rel="stylesheet" href="mystyle.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ProJersey Hub - T20 Edition Jerseys</title>
+    <link rel="stylesheet" href="mystyle.css">
+    <title>ProJersey Hub - Football Away Kits</title>
 </head>
 
 <body>
@@ -15,9 +15,9 @@
 
         <nav aria-label="Main Navigation">
             <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="login.html">Customer Login</a></li>
-                <li><a href="about.html">About the Seller</a></li>
+                <li><a href="index.php">Home</a></li>
+                <li><a href="login.php">Customer Login</a></li>
+                <li><a href="about.php">About the Seller</a></li>
             </ul>
         </nav>
     </header>
@@ -26,9 +26,9 @@
 
     <main>
         <section>
-            <h2>T20 Edition Jerseys (Cricket)</h2>
-            <p>Browse our collection of authentic T20 match kits.</p>
-<div class="catalog-filter-bar">
+            <h2>Football Away Kits</h2>
+            <p>Browse our collection of authentic club away jerseys for the current season.</p>
+            <div class="catalog-filter-bar">
     <label for="catalog-search-input">Search Jerseys:</label>
     <input type="text" id="catalog-search-input" placeholder="e.g. Pakistan, 2026...">
 
@@ -41,18 +41,19 @@
 
             <!-- Sequential list of products for Task 9 -->
             <ul>
-                <!-- Product 1: The example product that links to Task 10 -->
+                <!-- Product 1 -->
                 <li>
                     <article>
-                        <!-- Small picture as suggested in Task 9 -->
-                        <img src="assets/pakt20jersey.jpg" alt="Pakistan 2026 T20 Jersey Thumbnail" width="150"
+                        <img src="assets/barcelonaAway.jpg" alt="Barcelona Away Jersey Thumbnail" width="150"
                             height="150">
-                        <h3>Pakistan 2026 T20 Jersey</h3>
-                        <p>Official player-edition T20 match kit featuring breathable mesh panels.</p>
-                        <p><strong>Price:</strong> €75.00</p>
 
-                        <!-- MANDATORY: Link to the detailed product page -->
-                        <a href="pakT20Jersey2026.html">View Details</a>
+                        <h3>Barcelona 2026 Away Kit</h3>
+                        <p>Striking black away jersey featuring neon accents and lightweight breathable mesh.</p>
+                        <p><strong>Price:</strong> €90.00</p>
+
+                        <!-- Links to a placeholder product page -->
+                        <a href="#">View Details</a>
+
                         <form class="collection-form">
                             <label>
                                 Quantity
@@ -60,23 +61,24 @@
                             </label>
                             <button type="submit">Add to collection list</button>
                         </form>
+
                     </article>
                 </li>
 
                 <br>
 
-                <!-- Product 2: Placeholder for a second item -->
+                <!-- Product 2 -->
                 <li>
                     <article>
-                        <img src="assets/ausT20Jersey.jpg" alt="Australia T20 Jersey Thumbnail" width="150"
-                            height="150">
+                        <img src="assets/arsenalAway.jpg" alt="Arsenal Away Jersey Thumbnail" width="150" height="150">
 
-                        <h3>Australia T20 Jersey</h3>
-                        <p>Classic yellow and green T20 edition replica kit.</p>
-                        <p><strong>Price:</strong> €70.00</p>
+                        <h3>Arsenal 2026 Away Kit</h3>
+                        <p>Vibrant yellow away shirt with classic navy trim and embroidered club crest.</p>
+                        <p><strong>Price:</strong> €85.00</p>
 
-                        <!-- Links to a placeholder page -->
+                        <!-- Links to a placeholder product page -->
                         <a href="#">View Details</a>
+
                         <form class="collection-form">
                             <label>
                                 Quantity
@@ -84,6 +86,7 @@
                             </label>
                             <button type="submit">Add to collection list</button>
                         </form>
+
                     </article>
                 </li>
             </ul>

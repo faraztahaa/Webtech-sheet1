@@ -15,9 +15,9 @@
     <!-- Main Site Navigation -->
     <nav aria-label="Main Navigation">
         <ul>
-            <li><a href="index.html">Home</a></li>
-            <li><a href="login.html">Customer Login</a></li>
-            <li><a href="about.html">About the Seller</a></li>
+            <li><a href="index.php">Home</a></li>
+            <li><a href="login.php">Customer Login</a></li>
+            <li><a href="about.php">About the Seller</a></li>
         </ul>
     </nav>
 </header>
@@ -56,7 +56,7 @@
         <h2>Account Options</h2>
         <!-- Placeholder: account deletion requires a backend. -->
         <button type="button">Unregister</button>
-        <p><a href="logout.html">Logout</a></p>
+        <p><a href="logout.php">Logout</a></p>
     </section>
 </main>
 

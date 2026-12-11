@@ -14,9 +14,9 @@
         <!-- Main Site Navigation -->
         <nav aria-label="Main Navigation">
             <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="login.html">Customer Login</a></li>
-                <li><a href="about.html">About the Seller</a></li>
+                <li><a href="index.php">Home</a></li>
+                <li><a href="login.php">Customer Login</a></li>
+                <li><a href="about.php">About the Seller</a></li>
             </ul>
         </nav>
     </header>
@@ -26,8 +26,10 @@
     <main>
         <section>
             <h2>About the Seller</h2>
-            <p>ProJersey Hub is a specialized sports merchandise web-shop dedicated to providing fans with authentic match-day collections. Founded by Muhammad Faraz Taha, Tareq, and Shah of group 14 our store ensures premium quality gear for cricket and football enthusiasts.</p>
-        </section>
+            <?php
+            $aboutText = 'ProJersey Hub is a web shop for cricket and football jerseys. Our team created it for the Web Technologies course.';
+            ?>
+            <p><?= htmlspecialchars($aboutText, ENT_QUOTES, 'UTF-8') ?></p>        </section>
 
         <section>
             <h2>Contact & Imprint Information</h2>

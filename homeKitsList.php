@@ -15,9 +15,9 @@
 
         <nav aria-label="Main Navigation">
             <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="login.html">Customer Login</a></li>
-                <li><a href="about.html">About the Seller</a></li>
+                <li><a href="index.php">Home</a></li>
+                <li><a href="login.php">Customer Login</a></li>
+                <li><a href="about.php">About the Seller</a></li>
             </ul>
         </nav>
     </header>

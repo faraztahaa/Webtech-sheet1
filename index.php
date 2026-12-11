@@ -1,28 +1,32 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <link rel="stylesheet" href="mystyle.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ProJersey Hub - Home</title>
 </head>
+
 <body>
     <header>
-        <h1>ProJersey Hub</h1>
-        <p>Premium Cricket and Football Kits</p>
-        
+        <?php
+        $welcomeText = 'Welcome to ProJersey Hub! Explore our premium cricket and football kits.';
+        ?>
+        <p><?= htmlspecialchars($welcomeText, ENT_QUOTES, 'UTF-8') ?></p>
+
         <!-- Main Site Navigation -->
         <nav aria-label="Main Navigation">
             <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="login.html">Customer Login</a></li>
-                <li><a href="about.html">About the Seller</a></li>
+                <li><a href="index.php">Home</a></li>
+                <li><a href="login.php">Customer Login</a></li>
+                <li><a href="about.php">About the Seller</a></li>
             </ul>
         </nav>
 
-    <div class="display-controls">
-        <button type="button" id="themeButton">Dark mode</button>
-    </div>
+        <div class="display-controls">
+            <button type="button" id="themeButton">Dark mode</button>
+        </div>
     </header>
 
     <hr>
@@ -39,18 +43,18 @@
             <nav aria-label="Category Navigation">
                 <ul>
                     <li>
-                        <strong><a href="cricketList.html">Cricket Kits</a></strong>
+                        <strong><a href="cricketList.php">Cricket Kits</a></strong>
                         <ul>
-                            <li><a href="t20List.html">T20 Edition Jerseys</a></li>
-                            <li><a href="odiList.html">ODI Edition Jerseys</a></li>
+                            <li><a href="t20List.php">T20 Edition Jerseys</a></li>
+                            <li><a href="odiList.php">ODI Edition Jerseys</a></li>
                         </ul>
                     </li>
                     <br>
                     <li>
-                        <strong><a href="footballList.html">Football Kits</a></strong>
+                        <strong><a href="footballList.php">Football Kits</a></strong>
                         <ul>
-                            <li><a href="homeKitsList.html">Home Kits</a></li>
-                            <li><a href="awayKitsList.html">Away Kits</a></li>
+                            <li><a href="homeKitsList.php">Home Kits</a></li>
+                            <li><a href="awayKitsList.php">Away Kits</a></li>
                         </ul>
                     </li>
                 </ul>
@@ -63,11 +67,12 @@
     <footer>
         <p>&copy; 2026 ProJersey Hub. All rights reserved.</p>
         <p> emergency links</p>
-        <p><a class="primary-link" href="t20List.html"> directly to our most famous jerseys</a></p>
-        <p><a class="secondary-link " href="login.html"> alt route to login hehe</a></p>
+        <p><a class="primary-link" href="t20List.php"> directly to our most famous jerseys</a></p>
+        <p><a class="secondary-link " href="login.php"> alt route to login hehe</a></p>
     </footer>
 
     <script src="display.js"></script>
-    
+
 </body>
+
 </html>

@@ -13,9 +13,9 @@
         
         <nav aria-label="Main Navigation">
             <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="login.html">Customer Login</a></li>
-                <li><a href="about.html">About the Seller</a></li>
+                <li><a href="index.php">Home</a></li>
+                <li><a href="login.php">Customer Login</a></li>
+                <li><a href="about.php">About the Seller</a></li>
             </ul>
         </nav>
     </header>
@@ -30,11 +30,11 @@
             <nav aria-label="Football Categories">
                 <ul>
                     <li>
-                        <h3><a href="homeKitsList.html">Home Kits</a></h3>
+                        <h3><a href="homeKitsList.php">Home Kits</a></h3>
                         <p>Official primary colors and designs for the current season.</p>
                     </li>
                     <li>
-                        <h3><a href="awayKitsList.html">Away Kits</a></h3>
+                        <h3><a href="awayKitsList.php">Away Kits</a></h3>
                         <p>Alternate kits for away matches featuring striking secondary designs.</p>
                     </li>
                 </ul>

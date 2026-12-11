@@ -25,9 +25,9 @@
         <hr>
         <nav aria-label="Main Navigation">
             <p> To continue back to login click here: </p>
-            <a href="login.html">Login page</a>
+            <a href="login.php">Login page</a>
             <p> To continue back to the main page click here: </p>
-            <a href="index.html">main page</a>
+            <a href="index.php">main page</a>
         </nav>
 
     </footer>

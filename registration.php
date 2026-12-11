@@ -15,9 +15,9 @@
     <!-- Main Site Navigation -->
     <nav aria-label="Main Navigation">
         <ul>
-            <li><a href="index.html">Home</a></li>
-            <li><a href="login.html">Customer Login</a></li>
-            <li><a href="about.html">About the Seller</a></li>
+            <li><a href="index.php">Home</a></li>
+            <li><a href="login.php">Customer Login</a></li>
+            <li><a href="about.php">About the Seller</a></li>
         </ul>
     </nav>
 </header>
@@ -49,7 +49,7 @@
         </form>
 
         <!-- Cancel uses its own GET form so no registration data is sent. -->
-        <form id="cancelForm" action="login.html" method="get"></form>
+        <form id="cancelForm" action="login.php" method="get"></form>
         <p>
             <button type="submit" form="cancelForm">Cancel</button>
             <button type="submit" form="registrationForm">Register</button>
@@ -57,7 +57,7 @@
 
         <p class="logReg-prompt">
             Already have an account?
-            <a href="login.html">Login</a>
+            <a href="login.php">Login</a>
         </p>
     </section>
 </main>

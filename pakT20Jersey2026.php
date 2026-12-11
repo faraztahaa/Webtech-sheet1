@@ -13,9 +13,9 @@
         
         <nav aria-label="Main Navigation">
             <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="login.html">Customer Login</a></li>
-                <li><a href="about.html">About the Seller</a></li>
+                <li><a href="index.php">Home</a></li>
+                <li><a href="login.php">Customer Login</a></li>
+                <li><a href="about.php">About the Seller</a></li>
             </ul>
         </nav>
     </header>
@@ -25,7 +25,7 @@
     <main>
         <!-- Breadcrumb link to go back to the subcategory -->
         <nav aria-label="Breadcrumb navigation">
-            <p><a href="t20List.html">&larr; Back to T20 Edition Jerseys</a></p>
+            <p><a href="t20List.php">&larr; Back to T20 Edition Jerseys</a></p>
         </nav>
 
         <article>

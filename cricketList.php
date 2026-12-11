@@ -13,9 +13,9 @@
         
         <nav aria-label="Main Navigation">
             <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="login.html">Customer Login</a></li>
-                <li><a href="about.html">About the Seller</a></li>
+                <li><a href="index.php">Home</a></li>
+                <li><a href="login.php">Customer Login</a></li>
+                <li><a href="about.php">About the Seller</a></li>
             </ul>
         </nav>
     </header>
@@ -30,11 +30,11 @@
             <nav aria-label="Cricket Categories">
                 <ul>
                     <li>
-                        <h3><a href="t20List.html">T20 Edition Jerseys</a></h3>
+                        <h3><a href="t20List.php">T20 Edition Jerseys</a></h3>
                         <p>High-performance kits designed for the fast-paced T20 format.</p>
                     </li>
                     <li>
-                        <h3><a href="odiList.html">ODI Edition Jerseys</a></h3>
+                        <h3><a href="odiList.php">ODI Edition Jerseys</a></h3>
                         <p>Classic 50-over match kits featuring traditional national colors.</p>
                     </li>
                 </ul>

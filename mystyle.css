@@ -1027,7 +1027,7 @@ section > ul > br {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 1 px;
+    gap: 1px;
 }
 
 .collection-form input {
