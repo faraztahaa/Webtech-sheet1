@@ -63,3 +63,29 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 <input type="text" id="username" name="username" autocomplete="username" required
                     value="<?= htmlspecialchars($enteredUsername) ?>">
             </p>
+
+            <p>
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" autocomplete="current-password" required>
+            </p>
+            <button type="submit">Login</button>
+        </form>
+
+        <p class="logReg-prompt">
+            Do not have an account yet?
+            <a href="registration.php<?= $from === "cart" ? "?from=cart" : "" ?>">Register</a>
+        </p>
+    </section>
+</main>
+
+<hr>
+
+<footer>
+    <p>&copy; 2026 ProJersey Hub. All rights reserved.</p>
+</footer>
+
+<!-- (ts1) Load the shared JavaScript validation file. -->
+<script src="validation.js"></script>
+<script src="display.js"></script>
+</body>
+</html>
