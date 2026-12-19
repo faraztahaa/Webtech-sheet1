@@ -29,7 +29,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $users[] = [
             "username" => $enteredUsername,
             "passwordHash" => password_hash($password, PASSWORD_DEFAULT),
-            "registered" => date("Y-m-d H:i:s")
+            "registered" => date("Y-m-d H:i:s"),
+            "role" => "customer",
+            "blocked" => false
         ];
 
         if (writeJsonFile(USERS_FILE, $users)) {
@@ -61,61 +63,3 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 </header>
 
 <hr>
-
-<main>
-    <section class="registration-section">
-        <h2>Customer Registration</h2>
-        <p>Create an account to join ProJersey Hub.</p>
-        
-        <?php if ($registrationError !== ""): ?>
-            <p class="cart-message cart-error" role="alert"><?= htmlspecialchars($registrationError) ?></p>
-        <?php endif; ?>
-
-        <form id="registrationForm" action="registration.php" method="post" novalidate oninput="validateForm()" onsubmit="return validateForm()">
-            <!-- Remembers where the visitor came from -->
-            <input type="hidden" name="from" value="<?= htmlspecialchars($from) ?>">
-            <p>
-                <label for="username">Username:</label>
-                <input type="text" id="username" name="username" autocomplete="username" required
-                    value="<?= htmlspecialchars($enteredUsername) ?>">
-            </p>
-            <p>
-                <label for="password">Password:</label>
-                <input type="password" id="password" name="password" autocomplete="new-password" required>
-            </p>
-            </p>
-            <p>
-                <label for="confirmPassword">Confirm Password:</label>
-                <input type="password" id="confirmPassword" name="confirmPassword" autocomplete="new-password" required>
-            </p>
-        </form>
-
-        <!-- Cancel uses its own GET form so no registration data is sent. -->
-        <form id="cancelForm" action="login.php" method="get">
-            <?php if ($from === "cart"): ?>
-                <input type="hidden" name="from" value="cart">
-            <?php endif; ?>
-        </form>
-        <p>
-            <button type="submit" form="cancelForm">Cancel</button>
-            <button type="submit" form="registrationForm">Register</button>
-        </p>
-
-        <p class="logReg-prompt">
-            Already have an account?
-            <a href="login.php<?= $from === "cart" ? "?from=cart" : "" ?>">Login</a>
-        </p>
-    </section>
-</main>
-
-<hr>
-
-<footer>
-    <p>&copy; 2026 ProJersey Hub. All rights reserved.</p>
-</footer>
-
-<!-- (ts1) Load the shared JavaScript validation file. -->
-<script src="validation.js"></script>
-<script src="display.js"></script>
-</body>
-</html>

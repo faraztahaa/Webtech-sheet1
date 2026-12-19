@@ -1,0 +1,122 @@
+/* Task 2. Use the same colours as the shopping cart. */
+body > header {
+    min-height: 210px;
+    padding: 32px 48px 24px;
+}
+header p { text-align: center; }
+.order-page {
+    max-width: 930px;
+    min-height: 46vh;
+    font-size: 1rem;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+.order-page p { text-align: left; }
+.order-page > p { margin-top: 0; }
+.order-page a { color: #146c46; }
+.order-tabs, .order-heading, .order-item, .order-total, .order-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.order-tabs, .order-actions, .order-heading, .order-total {
+    flex-wrap: wrap;
+}
+.order-tabs { margin: 4px 0 24px; gap: 8px; }
+.order-tabs a, .order-page button {
+    display: inline-block;
+    font: inherit;
+    font-size: .92rem;
+    font-weight: 600;
+    padding: 9px 13px;
+    text-decoration: none;
+    color: #0b1a30;
+    background: white;
+    border: 1px solid #c9d4db;
+    border-radius: 5px;
+    cursor: pointer;
+}
+.order-tabs span { margin-left: 5px; font-size: .85rem; }
+.order-tabs a[aria-current], .order-tabs a:hover {
+    color: white;
+    background: var(--brandprimary);
+    border-color: var(--brandprimary);
+}
+.order-card, .customer-table {
+    padding: 20px 24px;
+    margin-bottom: 20px;
+    border: 1px solid var(--bordercolor);
+    border-radius: var(--radius-md);
+    background-color: white;
+}
+.order-heading, .order-total { justify-content: space-between; }
+.order-heading h3 { margin: 0; font-size: 1.17rem; }
+.order-status {
+    padding: 4px 11px;
+    background: #e7f0ff;
+    color: #174587;
+    border-radius: 5px;
+    font-size: .88rem;
+    font-weight: 600;
+}
+.order-status.shipped { background: #e9e9ff; color: #423781; }
+.order-status.processing { background: #fff1d2; color: #754200; }
+.order-status.rejected, .order-status.canceled { background: #fdecea; color: #862119; }
+.order-status.finished { background: #e1f4ec; color: #115937; }
+.order-date, .order-total span { font-size: .9rem; color: #546272; }
+.order-date { margin: 2px 0 14px; }
+.order-item, .order-total {
+    border-top: 1px solid var(--bordercolor);
+    padding: 13px 0;
+}
+.order-item img { object-fit: contain; border-radius: 4px; background: white; }
+.item-price { margin-left: auto; white-space: nowrap; }
+.order-total { padding-bottom: 0; }
+.order-actions { margin-top: 16px; }
+.order-page button { color: white; background: #146c46; border-color: #146c46; }
+.order-page button:hover { background: #0c4c31; }
+.order-page summary, .order-page button.negative { color: #a22b20; }
+.order-page button.negative { background: transparent; border-color: #b42318; }
+.order-page button.negative:hover { color: white; background: #a22b20; }
+.order-page summary { margin-top: 14px; cursor: pointer; font-size: .92rem; font-weight: 600; }
+.order-actions input[type="text"] {
+    padding: 9px;
+    flex: 1;
+    min-width: 160px;
+    font: inherit;
+    border: 1px solid #788998;
+    border-radius: 4px;
+}
+.customer-table { width: 100%; }
+.customer-table th, .customer-table td { border-color: #d7dfe4; padding: 12px; }
+.customer-table th { background: #eaf0f3; }
+.customer-table td:last-child, .customer-table th:last-child { text-align: right; }
+
+body.dark-mode .order-card, body.dark-mode .order-tabs a {
+    background: var(--dark-surface);
+    color: var(--dark-text);
+    border-color: var(--dark-border);
+}
+body.dark-mode .order-tabs a[aria-current], body.dark-mode .order-tabs a:hover {
+    background: var(--dark-accent);
+    color: var(--dark-canvas);
+}
+body.dark-mode .order-total span { color: var(--dark-muted); }
+body.dark-mode .order-page summary, body.dark-mode .order-page button.negative {
+    color: #ffb4ab;
+    background: transparent;
+    border-color: #c0564a;
+}
+body.dark-mode .order-item, body.dark-mode .order-total { border-color: var(--dark-border); }
+
+@media (max-width: 768px) {
+    body > header { padding: 66px 16px 18px; }
+    header h1 { font-size: 1.6rem; }
+    header nav[aria-label="Main Navigation"] ul { flex-direction: row; gap: 6px; justify-content: center; }
+    header nav[aria-label="Main Navigation"] li a { padding: 7px 9px; overflow-wrap: anywhere; }
+    .order-card { padding: 14px; }
+    .order-item { font-size: .91rem; gap: 8px; }
+    .order-tabs a, .order-page button { font-size: .87rem; padding: 8px; }
+    .customer-table td, .customer-table th { padding: 7px; font-size: .9rem; }
+    .order-actions input[type="text"] { flex-basis: 100%; }
+}

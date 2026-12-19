@@ -1,68 +1,65 @@
-<?php require_once "cartFunctions.php"; ?>
+<?php
+require_once "orderFunctions.php";
 
+if (!isLoggedIn()) {
+    header("Location: login.php");
+    exit;
+}
+if (isAdmin()) {
+    header("Location: admin.php");
+    exit;
+}
+
+$error = "";
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    checkFormToken();
+    $error = changeOrder($_POST["orderId"] ?? "", $_POST["action"] ?? "", "");
+    if ($error === "") {
+        // Refreshing after a successful change should not submit the form again.
+        header("Location: customer.php");
+        exit;
+    }
+}
+
+// Show the newest orders first. Only include the logged-in customer's orders.
+$visibleOrders = [];
+foreach (array_reverse(readJsonFile(ORDERS_FILE)) as $order) {
+    if ($order["username"] === currentUser()) {
+        $visibleOrders[] = $order;
+    }
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <link rel="stylesheet" href="mystyle.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ProJersey Hub - Customer Profile</title>
+    <link rel="stylesheet" href="mystyle.css">
+    <link rel="stylesheet" href="orders.css">
+    <title>ProJersey Hub - My orders</title>
 </head>
 <body>
 <header>
     <h1>ProJersey Hub</h1>
     <p>Premium Cricket and Football Kits</p>
-
-    <!-- Main Site Navigation -->
     <?php include "nav.php"; ?>
 </header>
-
-<hr>
-
-<main>
-    <section>
-        <h2>Customer Profile</h2>
-        <p>View and update your personal information.</p>
-
-        <!-- Fictional sample data for the HTML-only exercise. -->
-
-        <!-- (ts1) Validate while typing and before submitting; use our own validation for empty fields too. -->
-        <form action="#" method="post" novalidate oninput="validateForm()" onsubmit="return validateForm()">
-            <p>
-                <label for="username">Username:</label>
-                <input type="text" id="username" name="username" value="tareq59" autocomplete="username" required>
-            </p>
-            <p>
-                <label for="password">Current Password:</label>
-                <input type="password" id="password" name="password" value="Bing0CAI!" autocomplete="off" required>
-            </p>
-
-            <!-- (ts1) Submit the form so validation also runs when Save Changes is clicked. Saving still requires a backend. -->
-            <button type="submit">Save Changes</button>
-        </form>
-    </section>
-
-    <section>
-        <h2>Recent Orders</h2>
-        <p>You have no recent orders.</p>
-    </section>
-
-    <section>
-        <h2>Account Options</h2>
-        <!-- Placeholder: account deletion requires a backend. -->
-        <button type="button">Unregister</button>
-        <p><a href="logout.php">Logout</a></p>
-    </section>
+<main class="order-page">
+    <h2>My orders</h2>
+    <?php if (isBlocked()): ?>
+        <p class="cart-message cart-error">Your account is blocked by the administrator. You can still view your orders.</p>
+    <?php endif; ?>
+    <?php if ($error !== ""): ?>
+        <p class="cart-message cart-error" role="alert"><?= htmlspecialchars($error) ?></p>
+    <?php endif; ?>
+    <?php if (count($visibleOrders) === 0): ?>
+        <p>You haven't placed any orders yet. <a href="index.php">Browse jerseys</a></p>
+    <?php else: ?>
+        <p>You can cancel an order until it ships. Once it arrives, confirm receipt below.</p>
+        <?php include "orderList.php"; ?>
+    <?php endif; ?>
 </main>
-
-<hr>
-
-<footer>
-    <p>&copy; 2026 ProJersey Hub. All rights reserved.</p>
-</footer>
-
-<!-- (ts1) Load the shared JavaScript validation file. -->
-<script src="validation.js"></script>
+<footer><p>&copy; 2026 ProJersey Hub. All rights reserved.</p></footer>
 <script src="display.js"></script>
 </body>
 </html>

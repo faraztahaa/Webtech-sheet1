@@ -7,9 +7,14 @@ $cartItemCount = cartCount();
     <ul>
         <li><a href="index.php">Home</a></li>
         <?php if (isLoggedIn()): ?>
+            <?php if (isAdmin()): ?>
+                <li><a href="admin.php">Manage orders</a></li>
+            <?php else: ?>
+                <li><a href="customer.php">My orders</a></li>
+            <?php endif; ?>
             <li><a href="logout.php">Logout (<?= htmlspecialchars(currentUser()) ?>)</a></li>
         <?php else: ?>
-            <li><a href="login.php">Customer Login</a></li>
+            <li><a href="login.php">Login</a></li>
         <?php endif; ?>
         <li><a href="about.php">About the Seller</a></li>
     </ul>
