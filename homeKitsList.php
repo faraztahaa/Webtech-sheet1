@@ -1,5 +1,6 @@
 <?php
 // Read and parse products.json
+require_once "cartFunctions.php";
 $jsonContent = file_get_contents("products.json");
 $data = json_decode($jsonContent, true);
 $allProducts =$data["product"] ?? [];
@@ -22,13 +23,7 @@ $targetSubcategory = "home";
         <h1>ProJersey Hub</h1>
         <p>Premium Cricket and Football Kits</p>
 
-        <nav aria-label="Main Navigation">
-            <ul>
-                <li><a href="index.php">Home</a></li>
-                <li><a href="login.php">Customer Login</a></li>
-                <li><a href="about.php">About the Seller</a></li>
-            </ul>
-        </nav>
+        <?php include "nav.php"; ?>
     </header>
 
     <hr>

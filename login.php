@@ -1,3 +1,27 @@
+<?php
+require_once "cartFunctions.php";
+
+// "from=cart" means: the visitor came from the shopping cart and must return there.
+$from = $_POST["from"] ?? $_GET["from"] ?? "";
+$loginError = "";
+$enteredUsername = "";
+
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    $enteredUsername = trim($_POST["username"] ?? "");
+    $password = $_POST["password"] ?? "";
+
+    $user = findUser($enteredUsername);
+
+    // password_verify compares the typed password with the saved hash.
+    if ($user !== null && password_verify($password, $user["passwordHash"])) {
+        loginUser($user["username"]);
+        header("Location: " . pageAfterLogin($from));
+        exit;
+    }
+
+    $loginError = "Wrong username or password.";
+}
+?>
 
 <!DOCTYPE html>
 <html lang="en">
@@ -13,13 +37,7 @@
     <p>Premium Cricket and Football Kits</p>
 
     <!-- Main Site Navigation -->
-    <nav aria-label="Main Navigation">
-        <ul>
-            <li><a href="index.php">Home</a></li>
-            <li><a href="login.php">Customer Login</a></li>
-            <li><a href="about.php">About the Seller</a></li>
-        </ul>
-    </nav>
+    <?php include "nav.php"; ?>
 </header>
 
 <hr>
@@ -29,11 +47,21 @@
         <h2>Customer Login</h2>
         <p>Enter your username and password to access your customer area.</p>
 
-        <!-- Placeholder action: server-side login will be added later. -->
-        <form action="#" method="post" novalidate oninput="validateForm()" onsubmit="return validateForm()">
+        <?php if ($from === "cart"): ?>
+            <p class="cart-message">Please log in to finish your order. You will return to your shopping cart.</p>
+        <?php endif; ?>
+
+        <?php if ($loginError !== ""): ?>
+            <p class="cart-message cart-error" role="alert"><?= htmlspecialchars($loginError) ?></p>
+        <?php endif; ?>
+
+        <form action="login.php" method="post" novalidate oninput="validateForm()" onsubmit="return validateForm()">
+            <!-- Remembers where the visitor came from -->
+            <input type="hidden" name="from" value="<?= htmlspecialchars($from) ?>">
             <p>
                 <label for="username">Username:</label>
-                <input type="text" id="username" name="username" autocomplete="username" required>
+                <input type="text" id="username" name="username" autocomplete="username" required
+                    value="<?= htmlspecialchars($enteredUsername) ?>">
             </p>
 
             <p>

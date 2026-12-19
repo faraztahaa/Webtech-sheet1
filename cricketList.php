@@ -1,3 +1,5 @@
+<?php require_once "cartFunctions.php"; ?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -11,13 +13,7 @@
         <h1>ProJersey Hub</h1>
         <p>Premium Cricket and Football Kits</p>
         
-        <nav aria-label="Main Navigation">
-            <ul>
-                <li><a href="index.php">Home</a></li>
-                <li><a href="login.php">Customer Login</a></li>
-                <li><a href="about.php">About the Seller</a></li>
-            </ul>
-        </nav>
+        <?php include "nav.php"; ?>
     </header>
 
     <hr>

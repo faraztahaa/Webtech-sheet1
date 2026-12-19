@@ -1,0 +1,48 @@
+[
+    {
+        "orderId": 1,
+        "username": "Admin",
+        "date": "2026-12-19 01:50:39",
+        "status": "ordered",
+        "items": [
+            {
+                "pid": 101,
+                "name": "Pakistan 2026 T20 Jersey",
+                "size": "s",
+                "quantity": 3,
+                "unitPrice": 75,
+                "lineTotal": 225
+            },
+            {
+                "pid": 402,
+                "name": "FC Barcelona Away Jersey",
+                "size": "l",
+                "quantity": 3,
+                "unitPrice": 80,
+                "lineTotal": 240
+            }
+        ],
+        "net": 465,
+        "tax": 88.35,
+        "total": 553.35
+    },
+    {
+        "orderId": 2,
+        "username": "Admin",
+        "date": "2026-12-19 01:51:39",
+        "status": "ordered",
+        "items": [
+            {
+                "pid": 202,
+                "name": "Bangladesh ODI Jersey",
+                "size": "m",
+                "quantity": 3,
+                "unitPrice": 65,
+                "lineTotal": 195
+            }
+        ],
+        "net": 195,
+        "tax": 37.05,
+        "total": 232.05
+    }
+]

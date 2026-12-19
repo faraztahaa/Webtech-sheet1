@@ -1,3 +1,5 @@
+<?php require_once "cartFunctions.php"; ?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -16,13 +18,7 @@
         <p><?= htmlspecialchars($welcomeText, ENT_QUOTES, 'UTF-8') ?></p>
 
         <!-- Main Site Navigation -->
-        <nav aria-label="Main Navigation">
-            <ul>
-                <li><a href="index.php">Home</a></li>
-                <li><a href="login.php">Customer Login</a></li>
-                <li><a href="about.php">About the Seller</a></li>
-            </ul>
-        </nav>
+        <?php include "nav.php"; ?>
 
         <div class="display-controls">
             <button type="button" id="themeButton">Dark mode</button>

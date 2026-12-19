@@ -1,3 +1,47 @@
+<?php
+require_once "cartFunctions.php";
+
+$from = $_POST["from"] ?? $_GET["from"] ?? "";
+$registrationError = "";
+$enteredUsername = "";
+
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    $enteredUsername = trim($_POST["username"] ?? "");
+    $password = $_POST["password"] ?? "";
+    $confirmPassword = $_POST["confirmPassword"] ?? "";
+
+    // Same rules as validation.js, checked again on the server.
+    $usernameValid = strlen($enteredUsername) >= 5
+        && preg_match("/[A-Z]/", $enteredUsername)
+        && preg_match("/[a-z]/", $enteredUsername);
+
+    if (!$usernameValid) {
+        $registrationError = "The username needs at least 5 characters, one uppercase and one lowercase letter.";
+    } elseif (strlen($password) < 10) {
+        $registrationError = "The password needs at least 10 characters.";
+    } elseif ($password !== $confirmPassword) {
+        $registrationError = "The two passwords are not the same.";
+    } elseif (findUser($enteredUsername) !== null) {
+        $registrationError = "This username is already taken.";
+    } else {
+        // Save the new user. Only the hash of the password is stored, never the password itself.
+        $users = readJsonFile(USERS_FILE);
+        $users[] = [
+            "username" => $enteredUsername,
+            "passwordHash" => password_hash($password, PASSWORD_DEFAULT),
+            "registered" => date("Y-m-d H:i:s")
+        ];
+
+        if (writeJsonFile(USERS_FILE, $users)) {
+            loginUser($enteredUsername);
+            header("Location: " . pageAfterLogin($from));
+            exit;
+        }
+
+        $registrationError = "Your account could not be saved. Please try again.";
+    }
+}
+?>
 
 <!DOCTYPE html>
 <html lang="en">
@@ -13,13 +57,7 @@
     <p>Premium Cricket and Football Kits</p>
 
     <!-- Main Site Navigation -->
-    <nav aria-label="Main Navigation">
-        <ul>
-            <li><a href="index.php">Home</a></li>
-            <li><a href="login.php">Customer Login</a></li>
-            <li><a href="about.php">About the Seller</a></li>
-        </ul>
-    </nav>
+    <?php include "nav.php"; ?>
 </header>
 
 <hr>
@@ -28,14 +66,18 @@
     <section class="registration-section">
         <h2>Customer Registration</h2>
         <p>Create an account to join ProJersey Hub.</p>
+        
+        <?php if ($registrationError !== ""): ?>
+            <p class="cart-message cart-error" role="alert"><?= htmlspecialchars($registrationError) ?></p>
+        <?php endif; ?>
 
-        <!-- (ts1) Server-side registration is still a placeholder; password confirmation is now checked in JavaScript. -->
-
-        <!-- (ts1) Validate while typing and before submitting; use our own validation for empty fields too. -->
-        <form id="registrationForm" action="#" method="post" novalidate oninput="validateForm()" onsubmit="return validateForm()">
+        <form id="registrationForm" action="registration.php" method="post" novalidate oninput="validateForm()" onsubmit="return validateForm()">
+            <!-- Remembers where the visitor came from -->
+            <input type="hidden" name="from" value="<?= htmlspecialchars($from) ?>">
             <p>
                 <label for="username">Username:</label>
-                <input type="text" id="username" name="username" autocomplete="username" required>
+                <input type="text" id="username" name="username" autocomplete="username" required
+                    value="<?= htmlspecialchars($enteredUsername) ?>">
             </p>
             <p>
                 <label for="password">Password:</label>
@@ -49,7 +91,11 @@
         </form>
 
         <!-- Cancel uses its own GET form so no registration data is sent. -->
-        <form id="cancelForm" action="login.php" method="get"></form>
+        <form id="cancelForm" action="login.php" method="get">
+            <?php if ($from === "cart"): ?>
+                <input type="hidden" name="from" value="cart">
+            <?php endif; ?>
+        </form>
         <p>
             <button type="submit" form="cancelForm">Cancel</button>
             <button type="submit" form="registrationForm">Register</button>
@@ -57,7 +103,7 @@
 
         <p class="logReg-prompt">
             Already have an account?
-            <a href="login.php">Login</a>
+            <a href="login.php<?= $from === "cart" ? "?from=cart" : "" ?>">Login</a>
         </p>
     </section>
 </main>

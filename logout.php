@@ -1,3 +1,11 @@
+<?php
+require_once "cartFunctions.php";
+
+// Log the user out: forget who was logged in and use a fresh session ID.
+unset($_SESSION["user"]);
+session_regenerate_id(true);
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>

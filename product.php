@@ -1,5 +1,6 @@
 <?php
 // 1. Read and decode products.json
+require_once "cartFunctions.php";
 $jsonContent = file_get_contents("products.json");
 $data = json_decode($jsonContent, true);
 $products = $data["product"] ?? [];
@@ -77,7 +78,7 @@ function renderProductArticle($product) {
         <hr>
 
         <!-- Add to Cart Form -->
-        <form action="#" method="get">
+        <form action="addToCart.php" method="post">
             <input type="hidden" name="pid" value="<?php echo htmlspecialchars($product["pid"]); ?>">
 
             <label for="size-<?php echo htmlspecialchars($product["pid"]); ?>">Select Size:</label>
@@ -127,13 +128,7 @@ if (isset($_GET["pid"]) && !empty($_GET["pid"])) {
         <h1>ProJersey Hub</h1>
         <p>Premium Cricket and Football Kits</p>
 
-        <nav aria-label="Main Navigation">
-            <ul>
-                <li><a href="index.php">Home</a></li>
-                <li><a href="login.php">Customer Login</a></li>
-                <li><a href="about.php">About the Seller</a></li>
-            </ul>
-        </nav>
+        <?php include "nav.php"; ?>
     </header>
 
     <hr>
@@ -190,7 +185,12 @@ if (isset($_GET["pid"]) && !empty($_GET["pid"])) {
                     <nav aria-label="Breadcrumb navigation">
                         <p><a href="<?php echo htmlspecialchars($backLink["url"]); ?>">&larr; Back to <?php echo htmlspecialchars($backLink["label"]); ?></a></p>
                     </nav>
-
+                    <?php if (isset($_GET["added"])): ?>
+                        <p class="cart-message cart-success" role="status">
+                            The jersey was added to your shopping cart.
+                            <a href="shoppingCart.php">View shopping cart</a>
+                        </p>
+                    <?php endif; ?>
                     <?php renderProductArticle($singleProduct); ?>
 
                     <section class="pricing-box">
