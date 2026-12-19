@@ -223,6 +223,45 @@ if (isset($_GET["pid"]) && !empty($_GET["pid"])) {
                         <p>German VAT (19%): <strong id="display-tax-amount">€<?php echo $vatAmount; ?></strong></p>
                         <p>Total Price (incl. 19% VAT): <strong id="display-total-price">€<?php echo $grossTotal; ?></strong></p>
                     </section>
+
+                    <section id="reviews-section" class="reviews-section" data-pid="<?php echo htmlspecialchars($singleProduct["pid"]); ?>">
+                        <h2>Customer Reviews</h2>
+                        <div id="reviews-summary" class="reviews-summary">Loading reviews...</div>
+
+                        <?php if (isLoggedIn() && !isAdmin() && !isBlocked()): ?>
+                            <form id="review-form" class="review-form">
+                                <input type="hidden" name="formToken" value="<?php echo htmlspecialchars($_SESSION["formToken"]); ?>">
+                                <input type="hidden" name="pid" value="<?php echo htmlspecialchars($singleProduct["pid"]); ?>">
+                                <input type="hidden" id="review-rating-value" name="rating" value="5">
+
+                                <div class="review-form-row">
+                                    <span>Your Rating:</span>
+                                    <div class="star-picker" role="radiogroup" aria-label="Star rating">
+                                        <button type="button" class="star-pick-btn active" data-value="1" aria-label="1 star">★</button>
+                                        <button type="button" class="star-pick-btn active" data-value="2" aria-label="2 stars">★</button>
+                                        <button type="button" class="star-pick-btn active" data-value="3" aria-label="3 stars">★</button>
+                                        <button type="button" class="star-pick-btn active" data-value="4" aria-label="4 stars">★</button>
+                                        <button type="button" class="star-pick-btn active" data-value="5" aria-label="5 stars">★</button>
+                                    </div>
+                                </div>
+
+                                <p>
+                                    <label for="review-comment">Your Review (posted as <strong><?php echo htmlspecialchars(currentUser()); ?></strong>):</label><br>
+                                    <textarea id="review-comment" name="comment" rows="3" minlength="3" maxlength="500"
+                                              placeholder="How is the fit, fabric, and print quality?" required></textarea>
+                                </p>
+
+                                <button type="submit">Post Review</button>
+                                <p id="review-form-status" class="review-status" role="status"></p>
+                            </form>
+                        <?php elseif (!isLoggedIn()): ?>
+                            <p class="reviews-muted">
+                                <a href="login.php">Log in</a> as a customer to write a review. Customers who purchased this jersey receive a <strong>Verified Buyer</strong> badge.
+                            </p>
+                        <?php endif; ?>
+
+                        <div id="reviews-list" class="reviews-list"></div>
+                    </section>
                     <?php
                 } else {
                     echo "<p>Product not found for ID: " . htmlspecialchars($_GET["pid"]) . "</p>";
@@ -243,5 +282,7 @@ if (isset($_GET["pid"]) && !empty($_GET["pid"])) {
     </footer>
     <script src="display.js"></script>
     <script src="pricing.js" defer></script>
+    <script src="cartAjax.js" defer></script>
+    <script src="reviewsAjax.js" defer></script>
 </body>
 </html>

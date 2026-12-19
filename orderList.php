@@ -37,7 +37,14 @@ $admin = isAdmin();
             </div>
         <?php endforeach; ?>
         <div class="order-total">
-            <span>Net <?= formatPrice($order["net"]) ?> &middot; VAT <?= formatPrice($order["tax"]) ?></span>
+            <span>
+                <?php if (($order["discountPercent"] ?? 0) > 0): ?>
+                    Subtotal <?= formatPrice($order["subtotalNet"] ?? $order["net"]) ?>
+                    &middot; Discount (<?= (int)$order["discountPercent"] ?>%) -<?= formatPrice($order["discountAmount"] ?? 0) ?>
+                    &middot;
+                <?php endif; ?>
+                Net <?= formatPrice($order["net"]) ?> &middot; VAT <?= formatPrice($order["tax"]) ?>
+            </span>
             <strong>Total <?= formatPrice($order["total"]) ?></strong>
         </div>
 

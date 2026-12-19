@@ -1,16 +1,23 @@
 [
     {
         "username": "Admin",
-        "passwordHash": "$2y$10$nIkHzTah68E/bCdCnrl/v.5U3eWn6r0HHUnJN5yTNdil0EeqGpjAS",
+        "passwordHash": "$2y$10$nIkHzTah68E\/bCdCnrl\/v.5U3eWn6r0HHUnJN5yTNdil0EeqGpjAS",
         "registered": "2026-12-19 01:47:26",
         "role": "customer",
         "blocked": false
     },
     {
         "username": "ShopAdmin",
-        "passwordHash": "$2y$10$qgqCbFIOuRsT1HqsS4G8LOdJqc6m.7xHmvubkzRQePHrtSsoMkfum",
+        "passwordHash": "$2y$10$pKwnEVCo7GdgzKZfgFTdoOmEcv4ZeG16OaVF05Yy4z9F2v3jyXgcS",
         "registered": "2026-12-19 00:00:00",
         "role": "admin",
+        "blocked": false
+    },
+    {
+        "username": "Zain12",
+        "passwordHash": "$2y$10$zjvtPm8t8Mvlv8cjiQTrPuO5qgKw1RqfP5zox2gXkWl7tyWge2ATa",
+        "registered": "2026-12-19 20:39:27",
+        "role": "customer",
         "blocked": false
     }
 ]

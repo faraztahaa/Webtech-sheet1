@@ -1,0 +1,7 @@
+{
+    "enabled": true,
+    "tier1Every": 9,
+    "tier1Percent": 25,
+    "tier2Every": 20,
+    "tier2Percent": 27
+}

@@ -75,6 +75,13 @@ $orderedId = (int)($_GET["ordered"] ?? 0);
                 <p class="cart-empty">Your shopping cart is empty.</p>
                 <p class="cart-empty"><a href="index.php">Continue shopping</a></p>
             <?php else: ?>
+                <?php if ($cart["discountPercent"] > 0): ?>
+                    <p class="cart-message cart-success" role="status">
+                        Lucky Order #<?= $cart["nextOrderNumber"] ?>!
+                        A <strong><?= $cart["discountPercent"] ?>% discount</strong> is automatically applied to this order.
+                    </p>
+                <?php endif; ?>
+
                 <table class="cart-table">
                     <thead>
                         <tr>
@@ -119,10 +126,25 @@ $orderedId = (int)($_GET["ordered"] ?? 0);
                         <?php endforeach; ?>
                     </tbody>
                     <tfoot>
-                        <tr>
-                            <th scope="row" colspan="4">Price without tax</th>
-                            <td colspan="2"><?= formatPrice($cart["net"]) ?></td>
-                        </tr>
+                        <?php if ($cart["discountPercent"] > 0): ?>
+                            <tr>
+                                <th scope="row" colspan="4">Subtotal (excl. VAT)</th>
+                                <td colspan="2"><?= formatPrice($cart["subtotalNet"]) ?></td>
+                            </tr>
+                            <tr>
+                                <th scope="row" colspan="4">Order #<?= $cart["nextOrderNumber"] ?> Discount (<?= $cart["discountPercent"] ?>%)</th>
+                                <td colspan="2">-<?= formatPrice($cart["discountAmount"]) ?></td>
+                            </tr>
+                            <tr>
+                                <th scope="row" colspan="4">Discounted net price</th>
+                                <td colspan="2"><?= formatPrice($cart["net"]) ?></td>
+                            </tr>
+                        <?php else: ?>
+                            <tr>
+                                <th scope="row" colspan="4">Price without tax</th>
+                                <td colspan="2"><?= formatPrice($cart["net"]) ?></td>
+                            </tr>
+                        <?php endif; ?>
                         <tr>
                             <th scope="row" colspan="4">German VAT (<?= TAX_RATE * 100 ?>%)</th>
                             <td colspan="2"><?= formatPrice($cart["tax"]) ?></td>

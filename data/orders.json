@@ -3,7 +3,7 @@
         "orderId": 1,
         "username": "Admin",
         "date": "2026-12-19 01:50:39",
-        "status": "ordered",
+        "status": "canceled",
         "items": [
             {
                 "pid": 101,
@@ -23,14 +23,14 @@
             }
         ],
         "net": 465,
-        "tax": 88.35,
-        "total": 553.35
+        "tax": 88.349999999999994315658113919198513031005859375,
+        "total": 553.3500000000000227373675443232059478759765625
     },
     {
         "orderId": 2,
         "username": "Admin",
         "date": "2026-12-19 01:51:39",
-        "status": "ordered",
+        "status": "canceled",
         "items": [
             {
                 "pid": 202,
@@ -42,7 +42,264 @@
             }
         ],
         "net": 195,
-        "tax": 37.05,
-        "total": 232.05
+        "tax": 37.0499999999999971578290569595992565155029296875,
+        "total": 232.05000000000001136868377216160297393798828125
+    },
+    {
+        "orderId": 3,
+        "username": "Admin",
+        "date": "2026-12-19 16:36:23",
+        "status": "rejected",
+        "items": [
+            {
+                "pid": 101,
+                "name": "Pakistan 2026 T20 Jersey",
+                "size": "s",
+                "quantity": 1,
+                "unitPrice": 75,
+                "lineTotal": 75
+            }
+        ],
+        "net": 75,
+        "tax": 14.25,
+        "total": 89.25,
+        "reason": "sorry not for you!"
+    },
+    {
+        "orderId": 4,
+        "username": "Admin",
+        "date": "2026-12-19 16:38:20",
+        "status": "finished",
+        "items": [
+            {
+                "pid": 101,
+                "name": "Pakistan 2026 T20 Jersey",
+                "size": "s",
+                "quantity": 1,
+                "unitPrice": 75,
+                "lineTotal": 75
+            }
+        ],
+        "net": 75,
+        "tax": 14.25,
+        "total": 89.25
+    },
+    {
+        "orderId": 5,
+        "username": "Admin",
+        "date": "2026-12-19 16:41:34",
+        "status": "finished",
+        "items": [
+            {
+                "pid": 101,
+                "name": "Pakistan 2026 T20 Jersey",
+                "size": "s",
+                "quantity": 1,
+                "unitPrice": 75,
+                "lineTotal": 75
+            }
+        ],
+        "net": 75,
+        "tax": 14.25,
+        "total": 89.25
+    },
+    {
+        "orderId": 6,
+        "username": "Admin",
+        "date": "2026-12-19 17:06:38",
+        "status": "rejected",
+        "items": [
+            {
+                "pid": 102,
+                "name": "Australia T20 Jersey",
+                "size": "s",
+                "quantity": 1,
+                "unitPrice": 70,
+                "lineTotal": 70
+            }
+        ],
+        "net": 70,
+        "tax": 13.300000000000000710542735760100185871124267578125,
+        "total": 83.2999999999999971578290569595992565155029296875,
+        "reason": "Not enough stock"
+    },
+    {
+        "orderId": 7,
+        "username": "Admin",
+        "date": "2026-12-19 17:48:39",
+        "status": "finished",
+        "items": [
+            {
+                "pid": 101,
+                "name": "Pakistan 2026 T20 Jersey",
+                "size": "s",
+                "quantity": 1,
+                "unitPrice": 75,
+                "lineTotal": 75
+            }
+        ],
+        "subtotalNet": 75,
+        "discountPercent": 0,
+        "discountAmount": 0,
+        "net": 75,
+        "tax": 14.25,
+        "total": 89.25
+    },
+    {
+        "orderId": 8,
+        "username": "Admin",
+        "date": "2026-12-19 17:52:55",
+        "status": "finished",
+        "items": [
+            {
+                "pid": 101,
+                "name": "Pakistan 2026 T20 Jersey",
+                "size": "s",
+                "quantity": 2,
+                "unitPrice": 75,
+                "lineTotal": 150
+            }
+        ],
+        "subtotalNet": 150,
+        "discountPercent": 0,
+        "discountAmount": 0,
+        "net": 150,
+        "tax": 28.5,
+        "total": 178.5
+    },
+    {
+        "orderId": 9,
+        "username": "Admin",
+        "date": "2026-12-19 17:55:01",
+        "status": "canceled",
+        "items": [
+            {
+                "pid": 101,
+                "name": "Pakistan 2026 T20 Jersey",
+                "size": "s",
+                "quantity": 1,
+                "unitPrice": 75,
+                "lineTotal": 75
+            }
+        ],
+        "subtotalNet": 75,
+        "discountPercent": 25,
+        "discountAmount": 18.75,
+        "net": 56.25,
+        "tax": 10.6899999999999995026200849679298698902130126953125,
+        "total": 66.93999999999999772626324556767940521240234375
+    },
+    {
+        "orderId": 10,
+        "username": "Admin",
+        "date": "2026-12-19 18:08:14",
+        "status": "finished",
+        "items": [
+            {
+                "pid": 101,
+                "name": "Pakistan 2026 T20 Jersey",
+                "size": "s",
+                "quantity": 1,
+                "unitPrice": 75,
+                "lineTotal": 75
+            }
+        ],
+        "subtotalNet": 75,
+        "discountPercent": 0,
+        "discountAmount": 0,
+        "net": 75,
+        "tax": 14.25,
+        "total": 89.25
+    },
+    {
+        "orderId": 11,
+        "username": "Admin",
+        "date": "2026-12-19 18:10:06",
+        "status": "finished",
+        "items": [
+            {
+                "pid": 101,
+                "name": "Pakistan 2026 T20 Jersey",
+                "size": "s",
+                "quantity": 1,
+                "unitPrice": 75,
+                "lineTotal": 75
+            }
+        ],
+        "subtotalNet": 75,
+        "discountPercent": 0,
+        "discountAmount": 0,
+        "net": 75,
+        "tax": 14.25,
+        "total": 89.25
+    },
+    {
+        "orderId": 12,
+        "username": "Admin",
+        "date": "2026-12-19 18:19:25",
+        "status": "rejected",
+        "items": [
+            {
+                "pid": 301,
+                "name": "FC Bayern Munich Home Jersey",
+                "size": "s",
+                "quantity": 1,
+                "unitPrice": 85,
+                "lineTotal": 85
+            },
+            {
+                "pid": 101,
+                "name": "Pakistan 2026 T20 Jersey",
+                "size": "s",
+                "quantity": 1,
+                "unitPrice": 75,
+                "lineTotal": 75
+            }
+        ],
+        "subtotalNet": 160,
+        "discountPercent": 0,
+        "discountAmount": 0,
+        "net": 160,
+        "tax": 30.39999999999999857891452847979962825775146484375,
+        "total": 190.400000000000005684341886080801486968994140625,
+        "reason": "Not enough stock"
+    },
+    {
+        "orderId": 13,
+        "username": "Zain12",
+        "date": "2026-12-19 20:39:33",
+        "status": "ordered",
+        "items": [
+            {
+                "pid": 402,
+                "name": "FC Barcelona Away Jersey",
+                "size": "s",
+                "quantity": 2,
+                "unitPrice": 80,
+                "lineTotal": 160
+            },
+            {
+                "pid": 101,
+                "name": "Pakistan 2026 T20 Jersey",
+                "size": "s",
+                "quantity": 1,
+                "unitPrice": 75,
+                "lineTotal": 75
+            },
+            {
+                "pid": 302,
+                "name": "Real Madrid Home Jersey",
+                "size": "s",
+                "quantity": 1,
+                "unitPrice": 85,
+                "lineTotal": 85
+            }
+        ],
+        "subtotalNet": 320,
+        "discountPercent": 0,
+        "discountAmount": 0,
+        "net": 320,
+        "tax": 60.7999999999999971578290569595992565155029296875,
+        "total": 380.80000000000001136868377216160297393798828125
     }
 ]

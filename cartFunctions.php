@@ -1,8 +1,8 @@
 <?php
 /* =========================================================
-   (For Task Sheet 5 - Task 1)
-   Shared helper functions for the shopping cart, the login
-   and the orders.
+   (For Task Sheet 5 - Tasks 1, 2 & 3)
+   Shared helper functions for the shopping cart, login,
+   orders, and milestone discounts.
    ========================================================= */
 
 // 1. Start the session. The session remembers the cart and the logged-in user.
@@ -19,6 +19,7 @@ const ALLOWED_SIZES = ["s" => "Small", "m" => "Medium", "l" => "Large", "xl" => 
 const DATA_DIR = __DIR__ . "/data";
 const USERS_FILE = DATA_DIR . "/users.json";
 const ORDERS_FILE = DATA_DIR . "/orders.json";
+const DISCOUNTS_FILE = DATA_DIR . "/discounts.json";
 
 // 3. A new visitor starts with an empty cart.
 if (!isset($_SESSION["cart"])) {
@@ -46,7 +47,7 @@ if (($_SERVER["REQUEST_METHOD"] ?? "") === "POST") {
         mkdir(DATA_DIR, 0775, true);
     }
     $shopLock = fopen(DATA_DIR . "/changes.lock", "c");
-    if (!$shopLock || !flock($shopLock, LOCK_EX)) {
+  if (!$shopLock || !flock($shopLock, LOCK_EX)) {
         exit("The shop cannot update its data. Please try again.");
     }
 }
@@ -67,7 +68,7 @@ function readJsonFile($path) {
 }
 
 // Save a PHP array as a JSON file. LOCK_EX stops two requests writing at the same time.
-function writeJsonFile($path, $data) {
+function writeJsonFile($path,$data) {
     if (!is_dir(DATA_DIR)) {
         mkdir(DATA_DIR, 0775, true);
     }
@@ -78,8 +79,7 @@ function writeJsonFile($path, $data) {
 /* ---------- Products ---------- */
 
 // Find one product in products.json by its pid. Returns null if it does not exist.
-function getProduct($pid) {
-    $data = readJsonFile(__DIR__ . "/products.json");
+function getProduct($pid) {$data = readJsonFile(__DIR__ . "/products.json");
     foreach ($data["product"] ?? [] as $product) {
         if ((string)$product["pid"] === (string)$pid) {
             return $product;
@@ -100,21 +100,19 @@ function limitQuantity($quantity) {
 }
 
 // Add a product to the cart. The same jersey in another size is a separate line.
-function cartAdd($pid, $size, $quantity) {
-    $key = $pid . "-" . $size;                        // e.g. "101-m"
+function cartAdd($pid,$size, $quantity) {$key = $pid . "-" . $size;                        // e.g. "101-m"
     $alreadyInCart = $_SESSION["cart"][$key]["quantity"] ?? 0;
 
     $_SESSION["cart"][$key] = [
         "pid" => (int)$pid,
         "size" => $size,
-        "quantity" => limitQuantity($alreadyInCart + $quantity)
+        "quantity" => limitQuantity($alreadyInCart +$quantity)
     ];
 }
 
 // Change the amount of one cart line.
-function cartUpdate($key, $quantity) {
-    if (isset($_SESSION["cart"][$key])) {
-        $_SESSION["cart"][$key]["quantity"] = limitQuantity($quantity);
+function cartUpdate($key,$quantity) {
+    if (isset($_SESSION["cart"][$key])) {$_SESSION["cart"][$key]["quantity"] = limitQuantity($quantity);
     }
 }
 
@@ -127,25 +125,103 @@ function cartRemove($key) {
 function cartCount() {
     $count = 0;
     foreach ($_SESSION["cart"] as $line) {
-        $count += $line["quantity"];
+        $count +=$line["quantity"];
     }
     return $count;
 }
 
-// Build everything the cart page needs: the lines and the three sums.
-// Prices always come from products.json, never from the browser.
-function cartDetails() {
-    $lines = [];
-    $net = 0;
+/* ---------- Task 3: Discounts ---------- */
 
-    foreach ($_SESSION["cart"] as $key => $line) {
+function getDiscountSettings() {
+    $defaults = [
+        "enabled" => true,
+        "tier1Every" => 10,
+        "tier1Percent" => 10,
+        "tier2Every" => 20,
+        "tier2Percent" => 20
+    ];
+    if (!file_exists(DISCOUNTS_FILE)) {
+        return $defaults;
+    }
+    $saved = readJsonFile(DISCOUNTS_FILE);
+    return [
+        "enabled" => (bool)($saved["enabled"] ?? $defaults["enabled"]),
+        "tier1Every" => max(1, (int)($saved["tier1Every"] ?? $defaults["tier1Every"])),
+        "tier1Percent" => max(0, min(90, (int)($saved["tier1Percent"] ?? $defaults["tier1Percent"]))),
+        "tier2Every" => max(1, (int)($saved["tier2Every"] ?? $defaults["tier2Every"])),
+        "tier2Percent" => max(0, min(90, (int)($saved["tier2Percent"] ?? $defaults["tier2Percent"])))
+    ];
+}
+
+function saveDiscountSettings($enabled, $tier1Every,$tier1Percent, $tier2Every,$tier2Percent) {
+    if (!isAdmin()) {
+        return "Only administrators can change discount settings.";
+    }
+    $t1Every = (int)$tier1Every;
+    $t1Pct = (int)$tier1Percent;
+    $t2Every = (int)$tier2Every;
+    $t2Pct = (int)$tier2Percent;
+
+    if ($t1Every < 1 or $t2Every < 1) {
+        return "Order intervals must be at least 1.";
+    }
+    if ($t1Pct < 0 or $t1Pct > 90 or $t2Pct < 0 or $t2Pct > 90) {
+        return "Discount percentages must be between 0% and 90%.";
+    }
+
+    $settings = [
+        "enabled" => (bool)$enabled,
+        "tier1Every" => $t1Every,
+        "tier1Percent" => $t1Pct,
+        "tier2Every" => $t2Every,
+        "tier2Percent" => $t2Pct
+    ];
+
+    if (!writeJsonFile(DISCOUNTS_FILE, $settings)) {
+        return "Discount settings could not be saved.";
+    }
+    return "";
+}
+
+function getNextOrderNumber($orders = null) {
+    if ($orders === null) {$orders = readJsonFile(ORDERS_FILE);
+    }
+    $orderId = 1;
+    foreach ($orders as $order) {$orderId = max($orderId, (int)$order["orderId"] + 1);
+    }
+    return $orderId;
+}
+
+function getDiscountPercentForOrder($orderNumber,$settings = null) {
+    if ($settings === null) {$settings = getDiscountSettings();
+    }
+    if (!$settings["enabled"] || $orderNumber < 1) {
+        return 0;
+    }
+
+    $percent = 0;
+    if ($settings["tier1Every"] > 0 && $orderNumber %$settings["tier1Every"] === 0) {
+        $percent = max($percent,$settings["tier1Percent"]);
+    }
+    if ($settings["tier2Every"] > 0 && $orderNumber %$settings["tier2Every"] === 0) {
+        $percent = max($percent,$settings["tier2Percent"]);
+    }
+    return $percent;
+}
+
+// Build everything the cart page needs: the lines, discount, and sums.
+// Prices always come from products.json, never from the browser.
+function cartDetails($orders = null) {
+    $lines = [];$subtotalNet = 0;
+
+    foreach ($_SESSION["cart"] as $key =>$line) {
         $product = getProduct($line["pid"]);
         if ($product === null) {
             continue;                                 // product was deleted from products.json
         }
 
         $lineTotal = $product["price"] * $line["quantity"];
-        $net += $lineTotal;
+        $subtotalNet +=$lineTotal;
 
         $lines[] = [
             "key" => $key,
@@ -159,9 +235,21 @@ function cartDetails() {
         ];
     }
 
+    $nextOrderNumber = getNextOrderNumber($orders);
+    $discountPercent = getDiscountPercentForOrder($nextOrderNumber);
+    $discountAmount = round($subtotalNet * ($discountPercent / 100), 2);$net = round($subtotalNet -$discountAmount, 2);
     $tax = round($net * TAX_RATE, 2);
 
-    return ["lines" => $lines, "net" => $net, "tax" => $tax, "total" => $net + $tax];
+    return [
+        "lines" => $lines,
+        "nextOrderNumber" => $nextOrderNumber,
+        "subtotalNet" => $subtotalNet,
+        "discountPercent" => $discountPercent,
+        "discountAmount" => $discountAmount,
+        "net" => $net,
+        "tax" => $tax,
+        "total" => round($net +$tax, 2)
+    ];
 }
 
 /* ---------- Users ---------- */
@@ -224,22 +312,16 @@ function saveOrder($username) {
         return 0;
     }
 
-    $cart = cartDetails();
+    $orders = readJsonFile(ORDERS_FILE);
+    $cart = cartDetails($orders);
     if (count($cart["lines"]) === 0) {
         return 0;
     }
 
-    $orders = readJsonFile(ORDERS_FILE);
-
-    // Next order number = highest existing number + 1
-    $orderId = 1;
-    foreach ($orders as $order) {
-        $orderId = max($orderId, $order["orderId"] + 1);
-    }
+    $orderId =$cart["nextOrderNumber"];
 
     $items = [];
-    foreach ($cart["lines"] as $line) {
-        $items[] = [
+    foreach ($cart["lines"] as $line) {$items[] = [
             "pid" => $line["pid"],
             "name" => $line["name"],
             "size" => $line["size"],
@@ -255,6 +337,9 @@ function saveOrder($username) {
         "date" => date("Y-m-d H:i:s"),
         "status" => "ordered",
         "items" => $items,
+        "subtotalNet" => $cart["subtotalNet"],
+        "discountPercent" => $cart["discountPercent"],
+        "discountAmount" => $cart["discountAmount"],
         "net" => $cart["net"],
         "tax" => $cart["tax"],
         "total" => $cart["total"]
