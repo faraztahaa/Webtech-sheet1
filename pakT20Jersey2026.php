@@ -28,7 +28,7 @@
             <h2>Pakistan 2026 T20 Jersey</h2>
             
             <!-- High-resolution product image -->
-            <img src="assets/pakT20Jersey.jpg" alt="Detailed view of the Pakistan 2026 T20 Jersey" width="300" height="300">
+            <img src="assets/pakt20jersey.jpg" alt="Detailed view of the Pakistan 2026 T20 Jersey" width="300" height="300">
             
             <!-- Core Product Information -->
             <p><strong>Price:</strong> €75.00</p>
@@ -67,7 +67,8 @@
             <hr>
 
             <!-- Add to Cart Form fulfilling the exact Task 10 requirement -->
-            <form action="#" method="get">
+            <form action="addToCart.php" method="post">
+                <input type="hidden" name="pid" value="101">
                 <label for="size">Select Size:</label>
                 <select id="size" name="size">
                     <option value="s">Small</option>

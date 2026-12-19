@@ -11,7 +11,7 @@
 </head>
 
 <body>
-    <header>
+    <header class="home-banner">
         <?php
         $welcomeText = 'Welcome to ProJersey Hub! Explore our premium cricket and football kits.';
         ?>
