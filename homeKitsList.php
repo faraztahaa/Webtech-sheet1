@@ -83,3 +83,21 @@ $targetSubcategory = "home";
                     <tr>
                         <th scope="col">Jersey</th>
                         <th scope="col">Quantity</th>
+                        </tr>
+                </thead>
+                <tbody id="collection-rows"></tbody>
+            </table>
+        </section>
+    </main>
+
+    <hr>
+
+    <footer>
+        <p>&copy; 2026 ProJersey Hub. All rights reserved.</p>
+    </footer>
+    <script src="display.js"></script>
+    <script src="collection.js"></script>
+    <script src="pricing.js" defer></script>
+</body>
+
+</html>
